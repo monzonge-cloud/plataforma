@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gonzalo Monzon · Plataforma de diagnóstico para iPhone</title>
+<script src="tema.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#05080d;--card:#0b121b;--line:#1b2a3a;--tx:#eef3f8;--mut:#8da0b3;--blue:#0a78ff;--green:#12b886;--grad:linear-gradient(90deg,#0a78ff,#12b886);--barra:#070c12;--campo:#060b11;--tx2:#cfdae6;--enlace:#5aa5ff;--error:#ff7b7b}
+:root[data-tema="claro"]{color-scheme:light;--bg:#f3f7fb;--card:#fff;--line:#d5e0ea;--tx:#0d1b2a;--mut:#52667a;--green:#08775a;--barra:#fff;--campo:#fff;--tx2:#2b4055;--enlace:#0660c9;--error:#c22f2f}
+.btema{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--tx);cursor:pointer}
+.btema:hover{border-color:var(--blue)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{background:radial-gradient(900px 420px at 80% -10%,#0a78ff22,transparent),radial-gradient(700px 400px at 0% 10%,#12b88618,transparent),var(--bg);color:var(--tx);font:16px/1.55 Barlow,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.logo{font-family:Montserrat,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:14px;line-height:1}
+.logo svg{width:50px;height:50px;flex:none;filter:drop-shadow(0 0 12px #0a78ff55)}
+.wm{display:flex;flex-direction:column;gap:6px;font:800 18px Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;line-height:1}
+.wm span{font-weight:500;font-size:11px;letter-spacing:.42em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.btn{font:600 15px Barlow,sans-serif;border-radius:10px;padding:10px 18px;border:1px solid var(--line);background:transparent;color:var(--tx);cursor:pointer;transition:.2s;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--blue)}
+.btn.p{background:var(--grad);border:0;color:#fff}.btn.p:hover{filter:brightness(1.12)}
+.btn.lg{padding:14px 28px;font-size:17px;border-radius:14px}
+.hero{min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 0;gap:38px}
+.hero h1{font-size:clamp(30px,6vw,60px);line-height:1.08;font-weight:800;letter-spacing:-1.5px}
+.hero h1 span{display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+section.blk{padding:64px 0 10px;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,34px);font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
+h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin-bottom:22px;max-width:640px}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.about p{color:var(--tx2);margin-bottom:14px;font-size:17px}
+.stats{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.num{font:800 34px Montserrat;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.card h3{font-size:17px;margin:6px 0 2px}.card p{color:var(--mut);font-size:15px;margin:0}
+.faq{display:grid;gap:12px;padding-bottom:70px;max-width:820px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 20px;transition:.2s}
+details[open]{border-color:#2a4a6a}
+summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font:700 16px Montserrat;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:22px;color:var(--green)}
+details[open] summary::after{content:"–"}
+details p{color:var(--tx2);padding:0 0 18px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px;text-align:center}
+.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:50;backdrop-filter:blur(4px)}
+.overlay.on{display:flex}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+.modal h3{font-size:22px;margin-bottom:4px}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 5px}
+input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--campo);color:var(--tx);font:inherit}
+input:focus{outline:2px solid var(--blue);border-color:transparent}
+.full{width:100%;margin-top:18px}
+.err{color:var(--error);font-size:14px;margin-top:10px;min-height:18px}
+.link{background:none;border:0;color:var(--enlace);cursor:pointer;font:inherit}
+.x{float:right}
+header{flex-wrap:wrap}.wm{white-space:nowrap}nav{margin-left:auto}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+@media(max-width:560px){.logo svg{width:40px;height:40px}.logo{gap:10px}.wm{font-size:12px;letter-spacing:.16em}.wm span{font-size:8px;letter-spacing:.28em}.btn{padding:9px 13px}}
+@media(max-width:560px){header{flex-wrap:wrap}nav{margin-left:auto;gap:8px;flex-wrap:nowrap}.wm{white-space:nowrap}.btema{width:38px;height:38px}}
+.arriba{position:fixed;right:18px;bottom:18px;z-index:40;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--grad);color:#fff;cursor:pointer;box-shadow:0 8px 20px #0006;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s}
+.arriba.on{opacity:1;visibility:visible;transform:none}
+.arriba:hover{filter:brightness(1.12)}
+footer{padding-bottom:80px!important}
+.btn.comunidad{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;background:#087f63;color:#fff}
+.btn.comunidad img{border-radius:50%;flex:none;margin:-6px 0}
+.btn.comunidad:hover{filter:brightness(1.12)}
+#pronto{margin:-24px 0 0}
+.ausp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ausp a{display:block;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--tx);text-decoration:none}
+.ausp a:hover{border-color:var(--blue)}
+.ausp b{display:block;font:800 19px Montserrat,sans-serif;margin-bottom:4px}
+.ausp .marca{display:flex;align-items:center;justify-content:center;height:72px;border-radius:12px;padding:12px;margin-bottom:10px}
+.ausp .marca img{max-width:100%;height:44px;object-fit:contain}
+.marca .en-claro,.union .letras{display:none}
+:root[data-tema="claro"] .marca .en-claro{display:block}
+:root[data-tema="claro"] .marca .en-oscuro{display:none}
+/* Union Tools trae las letras blancas: en claro se pintan de negro y el simbolo conserva su color */
+.union{position:relative;display:block}
+.union img{display:block}
+.union .letras{position:absolute;inset:0;margin:auto;filter:brightness(0);clip-path:inset(0 0 0 19%)}
+:root[data-tema="claro"] .union img:first-child{clip-path:inset(0 81% 0 0)}
+:root[data-tema="claro"] .union .letras{display:block}
+.marca .ifix{height:34px;width:auto;color:var(--tx)}
+.ausp small{color:var(--mut);font-size:15px}
+.equipo{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:34px;padding:24px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center}
+.equipo>p{flex:0 0 100%;max-width:none;margin:0;text-align:center;font-size:17px}
+.equipo figure{margin:0;width:240px}
+.equipo .foto{width:128px;height:128px;margin:0 auto 14px;border:4px solid transparent;border-radius:50%;background:linear-gradient(var(--campo),var(--campo)) padding-box,var(--grad) border-box;display:flex;align-items:center;justify-content:center;font:800 34px Montserrat,sans-serif;color:var(--mut);overflow:hidden}
+.equipo .foto img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.equipo b{display:block;font:800 17px Montserrat,sans-serif}
+.equipo small{display:block;color:var(--mut);font-size:15px}
+</style>
+<link rel="stylesheet" href="movimiento.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo" aria-label="Gonzalo Monzon">
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="gm" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#0a78ff"/><stop offset="1" stop-color="#12b886"/></linearGradient></defs>
+      <g transform="translate(9 0) skewX(-10)" stroke="url(#gm)" stroke-width="8"><path d="M27 19H10v28h16V33h-8M36 51V19l10 15 10-15v32"/></g></svg>
+    <div class="wm">Gonzalo Monzon<span>Diagnóstico en iPhone</span></div></div>
+  <nav><button class="btema" id="tema"></button><button class="btn" data-auth="login">Iniciar sesión</button><button class="btn p" data-auth="signup">Crear cuenta</button></nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1><span>PLATAFORMA DE</span>DIAGNÓSTICO PARA IPHONE</h1>
+  <div class="row"><a class="btn p lg" href="panel.html">Ingreso a la Plataforma</a></div>
+  <div class="row">
+    <a class="btn lg" href="#sobre-nosotros">Sobre nosotros</a>
+    <a class="btn lg" href="#preguntas">Preguntas frecuentes</a>
+  </div>
+  <a class="btn lg comunidad" id="comunidad" target="_blank" rel="noopener">
+    <img src="grupo.jpg" alt="" width="36" height="36">
+    Sumate a la comunidad de técnicos
+  </a>
+  <p class="sub" id="pronto" role="status" hidden>El enlace al grupo todavía no está cargado.</p>
+</section>
+
+<section class="blk" id="sobre-nosotros">
+  <h2>Sobre <span>nosotros</span></h2>
+  <p class="sub">Plataforma creada por Gonzalo Monzon, especializada en diagnóstico de iPhone a nivel de placa.</p>
+  <div class="about">
+    <div>
+      <p>Trabajo todos los días sobre placas de iPhone, y esa experiencia es la que volqué en esta plataforma: una herramienta pensada para que el técnico llegue más rápido a la causa de la falla.</p>
+      <p>Creo en el diagnóstico ordenado: medir, clasificar y seguir una secuencia, en lugar de cambiar piezas a ciegas. Por eso comparto el mismo método que uso en mi taller y en mis clases.</p>
+      <p>Creá tu cuenta gratis y accedé al panel de la plataforma.</p>
+    </div>
+    <div class="stats">
+      <div class="card"><div class="num">01</div><h3>Método paso a paso</h3><p>Secuencias de diagnóstico claras, de la falla a la solución.</p></div>
+      <div class="card"><div class="num">02</div><h3>Experiencia de taller</h3><p>Casos reales de reparación en iPhone.</p></div>
+      <div class="card"><div class="num">03</div><h3>Siempre disponible</h3><p>Entrá desde cualquier dispositivo cuando lo necesites.</p></div>
+    </div>
+  </div>
+  <div class="equipo">
+    <p class="sub">Conoc&eacute; al equipo detr&aacute;s de la plataforma</p>
+    <!-- Para poner una foto: reemplazar las iniciales por <img src="foto-gonzalo.jpg" alt="Gonzalo Monzon"> -->
+    <figure>
+      <div class="foto"><img src="foto-gonzalo.jpg" alt="Gonzalo Monzon"></div>
+      <figcaption><b>Gonzalo Monzon</b><small>T&eacute;cnico en diagn&oacute;stico de iPhone y creador de la plataforma.</small></figcaption>
+    </figure>
+    <figure>
+      <div class="foto"><img src="foto-lautaro.jpg" alt="Lautaro Umeres"></div>
+      <figcaption><b>Lautaro Umeres</b><small>T&eacute;cnico del equipo iFix y co-desarrollador.</small></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="blk" id="preguntas" style="margin-top:50px">
+  <h2>Preguntas <span>frecuentes</span></h2>
+  <p class="sub">Lo que más me consultan antes de empezar.</p>
+  <div class="faq">
+    <details name="faq"><summary>¿Qué es la plataforma de diagnóstico?</summary><p>Es una herramienta online de Gonzalo Monzon para diagnosticar fallas en iPhone de manera ordenada y rápida.</p></details>
+    <details name="faq"><summary>¿Cómo creo mi cuenta?</summary><p>Tocá en «Crear cuenta», completá tu nombre, email y contraseña. Con eso ya podés ingresar al panel.</p></details>
+    <details name="faq"><summary>¿Tiene costo?</summary><p>Crear la cuenta es gratis. Si hay secciones con acceso especial, vas a ver el detalle dentro del panel.</p></details>
+    <details name="faq"><summary>¿Desde qué dispositivos puedo usarla?</summary><p>Desde cualquier computadora, tablet o celular con navegador e internet.</p></details>
+    <details name="faq"><summary>¿Para qué modelos de iPhone sirve?</summary><p>Está pensada para iPhone. Los modelos y series disponibles se detallan dentro del panel.</p></details>
+    <details name="faq"><summary>Me olvidé la contraseña, ¿qué hago?</summary><p>Escribime y te ayudo a recuperar el acceso.</p></details>
+    <details name="faq"><summary>¿Quién está detrás de la plataforma?</summary><p>Gonzalo Monzon, técnico especializado en reparación y diagnóstico de iPhone.</p></details>
+  </div>
+</section>
+
+<section class="blk" id="auspiciantes" style="padding-bottom:60px">
+  <h2>Nuestros <span>patrocinadores</span></h2>
+  <p class="sub">Empresas que acompa&ntilde;an la plataforma. Conoc&eacute; m&aacute;s de ellas visitando su web.</p>
+  <div class="ausp">
+      <a href="https://www.instagram.com/ifix.sanmiguel/" target="_blank" rel="noopener sponsored"><span class="marca"><svg class="ifix" viewBox="680 372 663 299" role="img" aria-label="iFix"><g fill="currentColor"><ellipse cx="710.7" cy="401" rx="30.6" ry="28"/><rect x="686" y="461.5" width="49.3" height="208.3"/><path d="M796.7 394H985.8V439.2H847.2V518.9H966.8V561.5H847.2V669.8H796.7Z"/><ellipse cx="1050.7" cy="401" rx="30.6" ry="28"/><rect x="1026" y="461.5" width="49.3" height="208.3"/></g><path fill="#006cff" d="M1109.3 462.3H1168.1L1255 566.5L1168.1 671H1109.3L1196.3 566.5Z"/><path fill="#04a56a" d="M1283.6 462.3H1342.4L1269.8 549.3L1240.2 514.2ZM1269.8 583.8L1342.4 671H1283.6L1240.2 619Z"/></svg></span><small>Servicio t&eacute;cnico en San Miguel. Seguilos en Instagram: @ifix.sanmiguel.</small></a>
+      <a href="https://sistemaloop.com/" target="_blank" rel="noopener sponsored"><span class="marca"><img class="en-claro" src="logo-sistemaloop-claro.svg" alt="SistemaLoop"><img class="en-oscuro" src="logo-sistemaloop-oscuro.svg" alt="SistemaLoop"></span><small>Sistema de gesti&oacute;n para locales de celulares y servicio t&eacute;cnico.</small></a>
+      <a href="https://www.uniontools.com.ar/" target="_blank" rel="noopener sponsored"><span class="marca"><span class="union"><img src="logo-uniontools.webp" alt="Union Tools"><img class="letras" src="logo-uniontools.webp" alt=""></span></span><small>Herramientas, repuestos e insumos para t&eacute;cnicos de celulares.</small></a>
+    </div>
+</section>
+</main>
+
+<footer>© Gonzalo Monzon · Plataforma de diagnóstico para iPhone<br>Todos los derechos reservados.<br>Toda la información contenida en la plataforma es de uso exclusivo del usuario registrado.</footer>
+</div>
+
+<!-- Ventana de acceso de muestra: no envía ni guarda datos. Falta conectarla a un sistema de usuarios. -->
+<div class="overlay" id="ovAuth"><div class="modal">
+  <button class="link x" id="aX" aria-label="Cerrar">✕</button>
+  <h3 id="aT"></h3><p class="sub" id="aS" style="margin-bottom:0"></p>
+  <form id="aF">
+    <div id="fName"><label for="iN">Nombre</label><input id="iN" autocomplete="name"></div>
+    <label for="iE">Email</label><input id="iE" type="email" autocomplete="email">
+    <label for="iP">Contraseña</label><input id="iP" type="password" autocomplete="off">
+    <div class="err" id="aErr" role="status"></div>
+    <button class="btn p full" id="aGo"></button>
+  </form>
+  <p class="sub" style="text-align:center;margin:14px 0 0"><button class="link" id="aSw"></button></p>
+  
+</div></div>
+
+<button class="arriba" id="arriba" aria-label="Volver arriba" title="Volver arriba"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+// Botón "volver arriba": aparece cuando se baja por la página
+// Pegar acá el enlace de invitación del grupo (empieza con https://chat.whatsapp.com/)
+const GRUPO_WHATSAPP = 'https://chat.whatsapp.com/JroV6o6cle23hA3Hlk1Dgx';
+if ( GRUPO_WHATSAPP ) document.getElementById( 'comunidad' ).href = GRUPO_WHATSAPP;
+else {
+	const b = document.getElementById( 'comunidad' );
+	b.href = '#';
+	b.removeAttribute( 'target' );
+	b.onclick = ( e ) => { e.preventDefault(); document.getElementById( 'pronto' ).hidden = false; };
+}
+
+const verArriba = () => document.getElementById( 'arriba' ).classList.toggle( 'on', scrollY > 300 );
+addEventListener( 'scroll', verArriba, { passive: true } );
+document.getElementById( 'arriba' ).onclick = () => {
+	history.replaceState( null, '', location.pathname + location.search );
+	scrollTo( { top: 0, behavior: 'smooth' } );
+};
+verArriba();
+const $ = ( id ) => document.getElementById( id );
+let modo = 'login';
+
+function abrir( m ) {
+	modo = m;
+	const alta = m === 'signup';
+	$( 'aT' ).textContent = alta ? 'Crear cuenta' : 'Iniciar sesión';
+	$( 'aS' ).textContent = alta ? 'Completá tus datos para registrarte.' : 'Ingresá con tu email y contraseña.';
+	$( 'fName' ).style.display = alta ? 'block' : 'none';
+	$( 'aGo' ).textContent = alta ? 'Crear cuenta' : 'Entrar';
+	$( 'aSw' ).textContent = alta ? '¿Ya tenés cuenta? Iniciá sesión' : '¿No tenés cuenta? Creala';
+	$( 'aF' ).reset();
+	$( 'aErr' ).textContent = '';
+	$( 'ovAuth' ).classList.add( 'on' );
+}
+
+const cerrar = () => $( 'ovAuth' ).classList.remove( 'on' );
+
+document.querySelectorAll( '[data-auth]' ).forEach( ( b ) => b.onclick = () => abrir( b.dataset.auth ) );
+$( 'aX' ).onclick = cerrar;
+$( 'aSw' ).onclick = () => abrir( modo === 'login' ? 'signup' : 'login' );
+$( 'ovAuth' ).onclick = ( e ) => { if ( e.target.id === 'ovAuth' ) cerrar(); };
+addEventListener( 'keydown', ( e ) => { if ( e.key === 'Escape' ) cerrar(); } );
+$( 'aF' ).onsubmit = ( e ) => {
+	e.preventDefault();
+	$( 'aErr' ).textContent = 'Esta copia todavía no tiene sistema de cuentas.';
+};
+</script>
+</body>
+</html>

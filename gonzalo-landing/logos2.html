@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opciones de logo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Barlow:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#05080d;color:#eef3f8;font:15px Barlow,system-ui,sans-serif;padding:24px}
+h1{font:800 22px Montserrat,sans-serif;margin-bottom:18px}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+article{border:1px solid #1b2a3a;border-radius:16px;overflow:hidden;background:#0b121b}
+h2{font:700 13px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#12b886;padding:14px 18px 0}
+.muestra{display:flex;align-items:center;gap:14px;padding:20px 18px}
+.muestra svg{width:84px;height:84px;flex:none}
+.nombre{font:800 16px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.nombre small{display:block;margin-top:7px;font:500 10px Montserrat;letter-spacing:.34em;color:#12b886}
+.clara{background:#f3f7fb;color:#0d1b2a;padding-block:12px}
+.clara svg{width:40px;height:40px}
+.clara .nombre{font-size:12px}
+.clara .nombre small{font-size:8px;color:#08775a}
+svg{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="g" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#0a78ff"/><stop offset="1" stop-color="#12b886"/></linearGradient>
+
+<symbol id="l1" viewBox="0 0 64 64">
+<rect x="3" y="3" width="58" height="58" rx="17" fill="url(#g)"/>
+<path d="M26 24.5A9 11 0 1 0 28 32h-7M35 43V21l8 12 8-12v22" stroke="#fff" stroke-width="4.5"/>
+</symbol>
+
+<symbol id="l2" viewBox="0 0 64 64">
+<path d="M51 15A24 24 0 1 0 56 32H45" stroke="url(#g)" stroke-width="5.5"/>
+<path d="M19 42V23l9 12 9-12v19" stroke="url(#g)" stroke-width="5"/>
+</symbol>
+
+<symbol id="l3" viewBox="0 0 64 64">
+<g transform="translate(9 0) skewX(-10)" stroke="url(#g)" stroke-width="8" style="stroke-linecap:butt;stroke-linejoin:miter">
+<path d="M27 19H10v28h16V33h-8"/>
+<path d="M36 51V19l10 15 10-15v32"/>
+</g>
+</symbol>
+
+<symbol id="l4" viewBox="0 0 64 64">
+<rect x="14" y="3" width="36" height="58" rx="9" stroke="url(#g)" stroke-width="4"/>
+<path d="M28 10h8" stroke="url(#g)" stroke-width="4"/>
+<path d="M37 20.5A7 7 0 1 0 39 26h-6M23 51V37l9 10 9-10v14" stroke="url(#g)" stroke-width="4"/>
+</symbol>
+
+<symbol id="l5" viewBox="0 0 64 64">
+<path d="M32 3l25 14.5v29L32 61 7 46.500v-29z" stroke="url(#g)" stroke-width="4"/>
+<path d="M27 25.500A7.500 9.500 0 1 0 29 32h-6M35 42V23l7 10 7-10v19" stroke="url(#g)" stroke-width="4"/>
+</symbol>
+
+<symbol id="l6" viewBox="0 0 64 64">
+<path d="M22 14H10v36h16V34h-7" stroke="#0a78ff" stroke-width="7"/>
+<path d="M36 50V14l9.500 16L55 14v36" stroke="#12b886" stroke-width="7"/>
+</symbol>
+</defs>
+</svg>
+
+<h1>Opciones de logo</h1>
+<div class="grilla" id="grilla"></div>
+
+<script>
+const opciones = [ 'Insignia', 'Anillo G', 'Deportivo', 'Equipo iPhone', 'Tuerca', 'Dos colores' ];
+const marca = ( i ) => `<svg viewBox="0 0 64 64"><use href="#l${ i }"/></svg><div class="nombre">Gonzalo Monzon<small>Diagnóstico iPhone</small></div>`;
+document.getElementById( 'grilla' ).innerHTML = opciones.map( ( nombre, n ) => `<article><h2>${ n + 1 } · ${ nombre }</h2><div class="muestra">${ marca( n + 1 ) }</div><div class="muestra clara">${ marca( n + 1 ) }</div></article>` ).join( '' );
+</script>
+</body>
+</html>

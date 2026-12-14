@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="Barlow, 'Segoe UI', Arial, sans-serif">
+<!-- Diagrama propio y simplificado: no está a escala -->
+<defs>
+  <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a78ff"/><stop offset="1" stop-color="#12b886"/></linearGradient>
+</defs>
+<style>
+  .t{fill:#eef3f8}.g{fill:#8fa0b5}.pin{fill:#c9a45a}.gnd{fill:#5b6675}.n{fill:#06121f;font-size:15px;font-weight:700;text-anchor:middle}
+  .pulso{animation:p 1.6s ease-in-out infinite}
+  @keyframes p{50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.pulso{animation:none}}
+</style>
+<rect width="1000" height="620" rx="20" fill="#05080d"/>
+<text x="30" y="44" class="t" font-size="24" font-weight="700">Botón Power · señal en placa RF (iPhone 11)</text>
+
+<!-- ubicación en la placa -->
+<text x="30" y="80" class="g" font-size="16">Ubicación</text>
+<path d="M50 100H210Q224 100 224 114V576Q224 590 210 590H50Q36 590 36 576V430L48 418V210L36 198V114Q36 100 50 100Z" fill="#0c131d" stroke="#2b3a4d" stroke-width="2"/>
+<g fill="#16212f">
+  <rect x="62" y="170" width="70" height="52" rx="5"/><rect x="142" y="180" width="62" height="70" rx="5"/>
+  <rect x="62" y="246" width="128" height="96" rx="5"/><rect x="100" y="362" width="104" height="120" rx="5"/>
+  <rect x="62" y="506" width="66" height="60" rx="5"/><rect x="140" y="506" width="62" height="60" rx="5"/>
+</g>
+<rect x="142" y="112" width="70" height="34" rx="4" fill="#16212f" stroke="url(#m)" stroke-width="3" class="pulso"/>
+<text x="177" y="134" class="t" font-size="13" text-anchor="middle">J7700</text>
+<path d="M212 129C245 129 245 210 272 210" fill="none" stroke="url(#m)" stroke-width="2" stroke-dasharray="5 6"/>
+
+<!-- detalle del conector -->
+<text x="272" y="80" class="g" font-size="16">Detalle del conector J7700</text>
+<rect x="272" y="100" width="698" height="250" rx="14" fill="#0c131d" stroke="#2b3a4d" stroke-width="2"/>
+<g class="pin">
+  <rect x="290" y="118" width="70" height="62" rx="5"/><rect x="882" y="118" width="70" height="62" rx="5"/>
+  <rect x="290" y="270" width="70" height="62" rx="5"/><rect x="882" y="270" width="70" height="62" rx="5"/>
+  <!-- fila superior: 14, 2..12, 16 -->
+  <rect x="380" y="118" width="54" height="62" rx="5"/><rect x="448" y="118" width="42" height="62" rx="5"/><rect x="504" y="118" width="42" height="62" rx="5"/>
+  <rect x="616" y="118" width="42" height="62" rx="5"/><rect x="672" y="118" width="42" height="62" rx="5"/><rect x="728" y="118" width="42" height="62" rx="5"/><rect x="796" y="118" width="54" height="62" rx="5"/>
+  <!-- fila inferior: 3..11 -->
+  <rect x="504" y="270" width="42" height="62" rx="5"/><rect x="560" y="270" width="42" height="62" rx="5"/><rect x="616" y="270" width="42" height="62" rx="5"/><rect x="672" y="270" width="42" height="62" rx="5"/><rect x="728" y="270" width="42" height="62" rx="5"/>
+</g>
+<g class="gnd"><rect x="560" y="118" width="42" height="62" rx="5"/><rect x="380" y="270" width="54" height="62" rx="5"/><rect x="796" y="270" width="54" height="62" rx="5"/></g>
+<g class="n">
+  <text x="325" y="154">18</text><text x="407" y="154">14</text><text x="469" y="154">2</text><text x="525" y="154">4</text><text x="581" y="154">6</text><text x="637" y="154">8</text><text x="693" y="154">10</text><text x="749" y="154">12</text><text x="823" y="154">16</text><text x="917" y="154">20</text>
+  <text x="325" y="306">17</text><text x="407" y="306">13</text><text x="525" y="306">3</text><text x="581" y="306">5</text><text x="637" y="306">7</text><text x="693" y="306">9</text><text x="749" y="306">11</text><text x="823" y="306">15</text><text x="917" y="306">19</text>
+</g>
+<text x="621" y="240" class="t" font-size="34" font-weight="700" text-anchor="middle">J7700</text>
+<rect x="445" y="267" width="48" height="68" rx="7" fill="none" stroke="url(#m)" stroke-width="4" class="pulso"/>
+<rect x="448" y="270" width="42" height="62" rx="5" fill="#e5353f"/>
+<text x="469" y="306" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">1</text>
+
+<!-- filtro en la misma línea -->
+<path d="M469 336V366" stroke="#e5353f" stroke-width="3" fill="none"/>
+<rect x="430" y="366" width="78" height="30" rx="5" fill="#16212f" stroke="#e5353f" stroke-width="2"/>
+<text x="469" y="386" class="t" font-size="14" text-anchor="middle">FL7700</text>
+<text x="520" y="386" class="g" font-size="14">filtro sobre la línea del botón</text>
+
+<!-- ficha -->
+<rect x="272" y="420" width="698" height="170" rx="14" fill="#0c131d" stroke="#2b3a4d" stroke-width="2"/>
+<rect x="272" y="420" width="6" height="170" fill="url(#m)"/>
+<g font-size="18">
+  <text x="304" y="466" class="g">Línea</text><text x="520" y="466" class="t">Botón lateral (Power) · J7700 pin 1</text>
+  <text x="304" y="511" class="g">Escala de diodo</text><text x="520" y="511" class="t">0,395 V (395 mV)</text>
+  <text x="304" y="556" class="g">Voltaje</text><text x="520" y="556" class="t">1,765 V (1765 mV)</text>
+</g>
+<text x="970" y="44" class="g" font-size="14" text-anchor="end">Gonzalo Monzon · esquema no a escala</text>
+</svg>

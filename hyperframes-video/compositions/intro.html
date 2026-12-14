@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #000; font-family: Inter; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 70px; }
+    #intro-logo { width: 920px; height: 415px; overflow: visible; }
+    #intro-texto { color: #fff; font-size: 62px; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <svg id="intro-logo" viewBox="680 372 663 299">
+      <g fill="#fff">
+        <g class="intro-letra"><ellipse cx="710.7" cy="401" rx="30.6" ry="28" /><rect x="686" y="461.5" width="49.3" height="208.3" /></g>
+        <g class="intro-letra"><path d="M796.7 394H985.8V439.2H847.2V518.9H966.8V561.5H847.2V669.8H796.7Z" /></g>
+        <g class="intro-letra"><ellipse cx="1050.7" cy="401" rx="30.6" ry="28" /><rect x="1026" y="461.5" width="49.3" height="208.3" /></g>
+      </g>
+      <path id="intro-azul" fill="#006cff" d="M1109.3 462.3H1168.1L1255 566.5L1168.1 671H1109.3L1196.3 566.5Z" />
+      <path id="intro-verde" fill="#04a56a" d="M1283.6 462.3H1342.4L1269.8 549.3L1240.2 514.2ZM1269.8 583.8L1342.4 671H1283.6L1240.2 619Z" />
+    </svg>
+    <p id="intro-texto">Servicio técnico de iPhone</p>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(".intro-letra", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.14, ease: "back.out(1.6)" }, 0.2);
+      tl.fromTo("#intro-azul", { x: -420, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power4.out" }, 0.8);
+      tl.fromTo("#intro-verde", { x: 420, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power4.out" }, 0.8);
+      tl.fromTo("#intro-texto", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 1.45);
+      tl.fromTo("#intro-logo", { scale: 1 }, { scale: 1.06, duration: 2.6, ease: "none" }, 1.4);
+      tl.to(["#intro-logo", "#intro-texto"], { y: -60, opacity: 0, duration: 0.3, ease: "power2.in" }, 3.65);
+      window.__timelines["intro"] = tl;
+    })();
+  </script>
+</template>

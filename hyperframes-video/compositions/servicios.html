@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #000; font-family: Inter; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 80px; }
+    #servicios-titulo { font-size: 96px; font-weight: 900; letter-spacing: -0.02em; }
+    #servicios-grid { display: grid; grid-template-columns: 720px 720px; gap: 36px; }
+    .servicios-item { height: 210px; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-size: 62px; font-weight: 700; background: #12151a; border-top: 12px solid #006cff; }
+    .servicios-item.v { border-top-color: #04a56a; }
+  </style>
+  <div id="root" data-composition-id="servicios" data-width="1920" data-height="1080">
+    <h2 id="servicios-titulo">Reparamos</h2>
+    <div id="servicios-grid">
+      <div class="servicios-item">Pantalla</div>
+      <div class="servicios-item v">Batería</div>
+      <div class="servicios-item v">Puerto de carga</div>
+      <div class="servicios-item">Cámaras</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#servicios-titulo", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.05);
+      tl.fromTo(".servicios-item", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.28, ease: "back.out(1.5)" }, 0.35);
+      tl.fromTo("#servicios-grid", { scale: 1 }, { scale: 1.03, duration: 1.9, ease: "none" }, 1.6);
+      tl.to(["#servicios-titulo", "#servicios-grid"], { opacity: 0, duration: 0.25, ease: "power2.in" }, 3.45);
+      window.__timelines["servicios"] = tl;
+    })();
+  </script>
+</template>

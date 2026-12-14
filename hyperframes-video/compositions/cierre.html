@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fff; font-family: Inter; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 80px; }
+    #cierre-logo { width: 660px; height: 298px; }
+    #cierre-texto { font-size: 80px; font-weight: 900; color: #000; letter-spacing: -0.02em; }
+    #cierre-boton { background: #04a56a; color: #fff; font-size: 56px; font-weight: 700; padding: 36px 80px; border-radius: 999px; }
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1920" data-height="1080">
+    <svg id="cierre-logo" viewBox="680 372 663 299">
+      <g fill="#000">
+        <ellipse cx="710.7" cy="401" rx="30.6" ry="28" /><rect x="686" y="461.5" width="49.3" height="208.3" />
+        <path d="M796.7 394H985.8V439.2H847.2V518.9H966.8V561.5H847.2V669.8H796.7Z" />
+        <ellipse cx="1050.7" cy="401" rx="30.6" ry="28" /><rect x="1026" y="461.5" width="49.3" height="208.3" />
+      </g>
+      <path fill="#006cff" d="M1109.3 462.3H1168.1L1255 566.5L1168.1 671H1109.3L1196.3 566.5Z" />
+      <path fill="#04a56a" d="M1283.6 462.3H1342.4L1269.8 549.3L1240.2 514.2ZM1269.8 583.8L1342.4 671H1283.6L1240.2 619Z" />
+    </svg>
+    <p id="cierre-texto">Reservá tu turno</p>
+    <div id="cierre-boton">Escribinos por WhatsApp</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cierre-logo", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 0.05);
+      tl.fromTo("#cierre-texto", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.5);
+      tl.fromTo("#cierre-boton", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.9);
+      tl.fromTo("#cierre-boton", { scale: 1 }, { scale: 1.07, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 1.7);
+      window.__timelines["cierre"] = tl;
+    })();
+  </script>
+</template>

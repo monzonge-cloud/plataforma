@@ -1,0 +1,19 @@
+{
+ "comp": "C:\\Users\\Usuario\\Claude Code\\Prueba\\onetake-prueba\\comp.html",
+ "fps": 30,
+ "scale": 1,
+ "size": [
+  1920,
+  1080
+ ],
+ "shutter": 180.0,
+ "samples": 8,
+ "read_windows": [],
+ "workers": 2,
+ "frames": 120,
+ "still_frames": 26,
+ "cut_frames": 30,
+ "captures": 804,
+ "seconds": 56.7,
+ "final": false
+}

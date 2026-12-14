@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opciones de logo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#05080d;color:#eef3f8;font-family:Montserrat,system-ui,sans-serif;padding:20px}
+.op{max-width:600px;margin:0 auto 14px;background:#0b121b;border:1px solid #1b2a3a;border-radius:16px;padding:18px 20px}
+h2{font-size:12px;letter-spacing:.08em;color:#8da0b3;margin-bottom:14px}
+.fila{display:flex;align-items:center;gap:16px}
+.marca{width:68px;height:68px;flex:none}
+.icono{width:28px;height:28px;margin-left:auto;flex:none}
+.wm{font-weight:800;font-size:18px;letter-spacing:.2em;line-height:1.1;text-transform:uppercase}
+.wm small{display:block;margin-top:7px;font-weight:500;font-size:10px;letter-spacing:.42em;color:#12b886}
+@media(max-width:480px){.wm{font-size:13px}.icono{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<linearGradient id="g" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#0a78ff"/><stop offset="1" stop-color="#12b886"/></linearGradient>
+
+<!-- 1: chip -->
+<symbol id="l1" viewBox="0 0 64 64" fill="none">
+<rect x="12" y="12" width="40" height="40" rx="9" fill="url(#g)"/>
+<path d="M22 12V4M32 12V4M42 12V4M22 60v-8M32 60v-8M42 60v-8M12 22H4M12 32H4M12 42H4M60 22h-8M60 32h-8M60 42h-8" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M28 26a8 8 0 1 0 0 12v-6h-4M35 40V24l6 8 6-8v16" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+
+<!-- 2: pistas de placa -->
+<symbol id="l2" viewBox="0 0 64 64" fill="none">
+<path d="M8 52V14l12 16 12-16v26l10 12h14V34H42" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#05080d" stroke="#12b886" stroke-width="3"><circle cx="8" cy="54" r="4.5"/><circle cx="42" cy="34" r="4.5"/></g>
+<circle cx="32" cy="12" r="4.5" fill="#05080d" stroke="#0a78ff" stroke-width="3"/>
+</symbol>
+
+<!-- 3: teléfono con pulso de medición -->
+<symbol id="l3" viewBox="0 0 64 64" fill="none">
+<rect x="15" y="4" width="34" height="56" rx="9" stroke="url(#g)" stroke-width="4.5"/>
+<path d="M27 11h10" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M4 34h16l5-13 9 25 6-16 4 4h16" stroke="#05080d" stroke-width="10" stroke-linejoin="round"/>
+<path d="M4 34h16l5-13 9 25 6-16 4 4h16" stroke="#eef3f8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+
+<!-- 4: lupa sobre la placa -->
+<symbol id="l4" viewBox="0 0 64 64" fill="none">
+<circle cx="27" cy="27" r="21" stroke="url(#g)" stroke-width="5"/>
+<path d="M43 43l15 15" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/>
+<g fill="#eef3f8"><circle cx="19" cy="19" r="3"/><circle cx="27" cy="19" r="3"/><circle cx="35" cy="19" r="3"/><circle cx="19" cy="27" r="3"/><circle cx="35" cy="27" r="3"/><circle cx="19" cy="35" r="3"/><circle cx="27" cy="35" r="3"/><circle cx="35" cy="35" r="3"/></g>
+<circle cx="27" cy="27" r="4" fill="#12b886"/>
+</symbol>
+</defs>
+</svg>
+<main id="lista"></main>
+<script>
+document.getElementById( 'lista' ).innerHTML = [ 'Chip con monograma GM', 'Pistas de placa', 'Teléfono con pulso', 'Lupa sobre la placa' ]
+	.map( ( nombre, i ) => `<section class="op"><h2>OPCIÓN ${ i + 1 } · ${ nombre.toUpperCase() }</h2><div class="fila">
+<svg class="marca"><use href="#l${ i + 1 }"/></svg><div class="wm">Gonzalo Monzon<small>Diagnóstico iPhone</small></div>
+<svg class="icono"><use href="#l${ i + 1 }"/></svg></div></section>` ).join( '' );
+</script>
+</body>
+</html>

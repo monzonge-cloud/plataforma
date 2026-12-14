@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iFix · Servicio técnico de iPhone</title>
+<meta name="description" content="Reparación de iPhone: pantalla, batería, cámara, puerto de carga y más. Reservá tu turno por WhatsApp.">
+<style>
+  :root{--azul:#006cff;--verde:#04a56a;--negro:#000;--blanco:#fff;--gris:#f4f6f8;--texto:#4a515c;--linea:#e3e7ec}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--blanco);color:var(--negro);line-height:1.6}
+  .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+  .logo{display:block;height:34px;width:auto}
+  header{position:sticky;top:0;z-index:5;background:var(--negro);color:var(--blanco)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  nav{display:flex;align-items:center;gap:26px}
+  nav a{color:var(--blanco);text-decoration:none;font-size:.95rem}
+  .btn{display:inline-block;background:var(--verde);color:var(--blanco);text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px}
+  .btn:hover{filter:brightness(1.1)}
+  nav .btn{padding:8px 18px}
+  .hero{background:var(--negro);color:var(--blanco);text-align:center;padding:84px 0 96px}
+  .hero .logo{height:110px;margin:0 auto 36px}
+  h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;letter-spacing:-.02em}
+  h1 span{color:var(--azul)}
+  .hero p{color:#b9c0ca;max-width:560px;margin:18px auto 34px;font-size:1.1rem}
+  .acciones{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn.borde{background:transparent;border:2px solid var(--azul);padding:12px 24px}
+  section{padding:76px 0}
+  h2{font-size:clamp(1.6rem,3.5vw,2.2rem);letter-spacing:-.01em;text-align:center}
+  .sub{text-align:center;color:var(--texto);margin:8px auto 36px;max-width:560px}
+  .gris{background:var(--gris)}
+  .selector{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:30px;flex-wrap:wrap}
+  select{font:inherit;padding:10px 16px;border-radius:10px;border:2px solid var(--azul);background:var(--blanco)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .card{background:var(--blanco);border:1px solid var(--linea);border-top:4px solid var(--azul);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+  .card h3{font-size:1.15rem}
+  .card p{color:var(--texto);font-size:.95rem;flex:1}
+  .precio{font-size:1.6rem;font-weight:800;color:var(--azul)}
+  .card a{color:var(--verde);font-weight:700;text-decoration:none}
+  .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;counter-reset:paso;list-style:none}
+  .pasos li{counter-increment:paso;text-align:center}
+  .pasos li::before{content:counter(paso);display:grid;place-items:center;width:48px;height:48px;margin:0 auto 14px;border-radius:50%;background:var(--negro);color:var(--blanco);font-weight:800}
+  .pasos p{color:var(--texto)}
+  .cierre{background:var(--azul);color:var(--blanco);text-align:center}
+  .cierre p{margin:10px 0 28px}
+  .cierre .btn{background:var(--negro)}
+  footer{background:var(--negro);color:#8d95a1;text-align:center;padding:36px 0 110px;font-size:.9rem}
+  footer .logo{margin:0 auto 14px;color:var(--blanco)}
+  .flotante{position:fixed;right:20px;bottom:20px;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  a:focus-visible,select:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+  @media(max-width:640px){nav a:not(.btn){display:none}.hero{padding:56px 0 64px}.hero .logo{height:80px}section{padding:56px 0}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="680 372 663 299">
+    <g fill="currentColor">
+      <ellipse cx="710.7" cy="401" rx="30.6" ry="28"/><rect x="686" y="461.5" width="49.3" height="208.3"/>
+      <path d="M796.7 394H985.8V439.2H847.2V518.9H966.8V561.5H847.2V669.8H796.7Z"/>
+      <ellipse cx="1050.7" cy="401" rx="30.6" ry="28"/><rect x="1026" y="461.5" width="49.3" height="208.3"/>
+    </g>
+    <path fill="#006cff" d="M1109.3 462.3H1168.1L1255 566.5L1168.1 671H1109.3L1196.3 566.5Z"/>
+    <path fill="#04a56a" d="M1283.6 462.3H1342.4L1269.8 549.3L1240.2 514.2ZM1269.8 583.8L1342.4 671H1283.6L1240.2 619Z"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a href="#inicio" aria-label="iFix, inicio" style="color:#fff"><svg class="logo" width="75" height="34"><use href="#logo"/></svg></a>
+    <nav>
+      <a href="#precios">Servicios y precios</a>
+      <a href="#turno">Cómo reservar</a>
+      <a class="btn wa" href="#">Reservar turno</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <svg class="logo" width="244" height="110" role="img" aria-label="iFix"><use href="#logo"/></svg>
+      <h1>Servicio técnico de <span>iPhone</span></h1>
+      <p>Elegí tu modelo, mirá los servicios y reservá el turno de tu reparación por WhatsApp.</p>
+      <div class="acciones">
+        <a class="btn wa" href="#">Reservar por WhatsApp</a>
+        <a class="btn borde" href="#precios">Ver precios</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="precios" class="gris">
+    <div class="wrap">
+      <h2>Servicios y precios</h2>
+      <p class="sub">Seleccioná tu iPhone para ver el precio de cada reparación.</p>
+      <div class="selector">
+        <label for="modelo"><strong>Tu modelo:</strong></label>
+        <select id="modelo"></select>
+      </div>
+      <div class="grid" id="servicios"></div>
+    </div>
+  </section>
+
+  <section id="turno">
+    <div class="wrap">
+      <h2>Cómo reservar</h2>
+      <p class="sub">En tres pasos.</p>
+      <ol class="pasos">
+        <li><h3>Elegí tu reparación</h3><p>Seleccioná el modelo y el servicio que necesitás.</p></li>
+        <li><h3>Escribinos</h3><p>El mensaje de WhatsApp ya sale armado con tu consulta.</p></li>
+        <li><h3>Confirmá el turno</h3><p>Coordinamos día y horario para recibir tu equipo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <div class="wrap">
+      <h2>¿Tu iPhone necesita arreglo?</h2>
+      <p>Contanos qué le pasa y reservá tu turno.</p>
+      <a class="btn wa" href="#">Reservar turno</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="logo" width="75" height="34"><use href="#logo"/></svg>
+  Servicio técnico de iPhone
+</footer>
+
+<a class="btn wa flotante" href="#">WhatsApp</a>
+
+<script>
+/* ========= EDITÁ ACÁ TUS DATOS ========= */
+
+// Número con código de país y área, solo dígitos. Ej. Argentina: 549 + área + número
+const WHATSAPP = "";
+
+const MODELOS = ["iPhone 11","iPhone 12","iPhone 13","iPhone 14","iPhone 15","iPhone 16"];
+
+const SERVICIOS = [
+  {id:"pantalla",  nombre:"Cambio de pantalla",       texto:"Pantalla rota, con manchas o sin respuesta táctil."},
+  {id:"bateria",   nombre:"Cambio de batería",        texto:"Dura poco, se apaga sola o está inflada."},
+  {id:"carga",     nombre:"Puerto de carga",          texto:"No carga o el cable hace falso contacto."},
+  {id:"camara",    nombre:"Cámaras",                  texto:"Fotos borrosas, lente roto o cámara que no abre."},
+  {id:"tapa",      nombre:"Vidrio trasero",           texto:"Reemplazo de la tapa trasera astillada o rota."},
+  {id:"audio",     nombre:"Parlante y micrófono",     texto:"No te escuchan o no escuchás bien."},
+  {id:"mojado",    nombre:"Equipos mojados",          texto:"Revisión y limpieza después del contacto con líquidos."},
+  {id:"placa",     nombre:"Reparación de placa",      texto:"El equipo no enciende o se reinicia."},
+  {id:"software",  nombre:"Software",                 texto:"Actualizaciones, restauración y fallas del sistema."},
+];
+
+// Precios por modelo. Lo que no esté cargado se muestra como "Consultar".
+// Ej.: PRECIOS["iPhone 11"] = { pantalla: 85000, bateria: 45000 };
+const PRECIOS = {};
+
+/* ======================================= */
+
+const sel = document.getElementById("modelo");
+const grid = document.getElementById("servicios");
+const pesos = n => "$ " + n.toLocaleString("es-AR");
+const enlace = msg => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+
+MODELOS.forEach(m => sel.add(new Option(m, m)));
+
+function pintar(){
+  const modelo = sel.value;
+  grid.innerHTML = SERVICIOS.map(s => {
+    const p = (PRECIOS[modelo] || {})[s.id];
+    const msg = `Hola iFix, quiero reservar un turno: ${s.nombre} para mi ${modelo}.`;
+    return `<article class="card"><h3>${s.nombre}</h3><p>${s.texto}</p>
+      <div class="precio">${p ? pesos(p) : "Consultar"}</div>
+      <a href="${enlace(msg)}" target="_blank" rel="noopener">Reservar turno →</a></article>`;
+  }).join("");
+  document.querySelectorAll("a.wa").forEach(a => {
+    a.href = enlace(`Hola iFix, quiero reservar un turno para reparar mi ${modelo}.`);
+    a.target = "_blank"; a.rel = "noopener";
+  });
+}
+sel.addEventListener("change", pintar);
+pintar();
+</script>
+</body>
+</html>

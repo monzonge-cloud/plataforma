@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · Gonzalo Monzon</title>
+<script src="tema.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#05080d;--card:#0b121b;--line:#1b2a3a;--tx:#eef3f8;--mut:#8da0b3;--blue:#0a78ff;--green:#12b886;--grad:linear-gradient(90deg,#0a78ff,#12b886);--barra:#070c12;--campo:#060b11;--tx2:#cfdae6;--enlace:#5aa5ff;--error:#ff7b7b}
+:root[data-tema="claro"]{color-scheme:light;--bg:#f3f7fb;--card:#fff;--line:#d5e0ea;--tx:#0d1b2a;--mut:#52667a;--green:#08775a;--barra:#fff;--campo:#fff;--tx2:#2b4055;--enlace:#0660c9;--error:#c22f2f}
+.btema{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--tx);cursor:pointer}
+.btema:hover{border-color:var(--blue)}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(900px 420px at 80% -10%,#0a78ff22,transparent),var(--bg);color:var(--tx);font:16px/1.55 Barlow,system-ui,sans-serif;min-height:100dvh}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top{position:sticky;top:0;z-index:5;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line);background:var(--barra)}
+.logo{display:flex;align-items:center;gap:10px;font:800 13px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;line-height:1}
+.logo svg{width:36px;height:36px}
+.logo small{display:block;margin-top:5px;font:500 9px Montserrat;letter-spacing:.38em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.salir{border:1px solid var(--line);border-radius:10px;padding:7px 14px;font-weight:600;font-size:14px}
+.salir:hover{border-color:var(--blue)}
+.cuerpo{display:flex}
+aside{width:274px;flex:none;border-right:1px solid var(--line);padding:16px 10px;height:calc(100dvh - 64px);position:sticky;top:64px;overflow:auto;background:var(--barra)}
+aside{display:flex;flex-direction:column}
+#lateral{flex:1;display:flex;flex-direction:column}
+#lateral .item{flex-shrink:0}
+#lateral .item[href="#reportar"]{margin-top:auto}
+.pie-reporte{display:block;width:max-content;margin:28px auto 0;padding:10px 18px;border:1px solid var(--line);border-radius:10px;color:var(--mut);text-decoration:none}
+.pie-reporte:hover{border-color:var(--blue);color:var(--tx)}
+.titulo{display:flex;justify-content:space-between;align-items:center;font:700 11px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:0 10px 10px}
+.plegar{background:none;border:1px solid var(--line);border-radius:8px;width:28px;height:28px}
+.item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;font-weight:500;border:1px solid transparent;margin-bottom:4px;color:var(--tx2);white-space:nowrap}
+.item:hover{background:var(--card)}
+.item.on{background:linear-gradient(90deg,#0a78ff30,#12b88618);border-color:#0a78ff55;color:var(--tx)}
+.item.on svg{color:var(--green)}
+.item.aparte{margin-top:16px}
+.item.color,.item.color:hover{background:var(--c);color:var(--t,#fff)}
+.item.color:hover{filter:brightness(1.12)}
+.item.color.on{position:relative;z-index:1;background:var(--bg);color:color-mix(in srgb,var(--c) 55%,#fff);border-color:transparent;box-shadow:-9px 11px 22px -4px #0a78ffaa,9px 11px 22px -4px #12b886aa}
+.item.color.on svg{color:inherit}
+.item.color:not(.on){scale:.93;transform-origin:left center}
+:root[data-tema="claro"] .item.color.on{background:#fff;color:var(--c);filter:none}
+body.portada aside,body.portada .abajo{display:none!important}
+.item .corona{margin-left:auto;width:17px;height:17px;fill:currentColor}
+body.chico aside .item{position:relative}
+body.chico aside .corona{position:absolute;top:2px;right:2px;width:11px;height:11px}
+.item.color.on svg.corona{color:inherit}
+aside .item.color{gap:10px;padding-inline:10px;font-size:15px}
+body.chico aside{width:68px}
+body.chico aside span{display:none}
+body.chico .titulo{justify-content:center;padding-inline:0}
+main{flex:1;min-width:0;padding:40px 24px 110px}
+.hoja{max-width:900px;margin:auto}
+.fecha{font:700 12px Montserrat;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+h1{font-size:clamp(26px,4vw,34px);font-weight:800;margin:6px 0 4px}
+h2{font-size:19px;margin:30px 0 14px}
+.sub{color:var(--mut)}
+.accesos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:24px}
+.acceso{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:270px;padding:24px;border-radius:22px;background:var(--c);color:var(--t,#fff);box-shadow:0 12px 28px #0007;transition:transform .2s,box-shadow .2s}
+.acceso:hover{transform:translateY(-4px);box-shadow:0 18px 34px #000a}
+.acceso:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
+.acceso .i{width:44px;height:44px;stroke-width:1.5}
+.acceso b{margin-top:auto;font:800 22px/1.2 Montserrat,sans-serif}
+.acceso small{font-size:15px;line-height:1.4}
+.acceso em{margin-top:6px;align-self:stretch;text-align:center;padding:10px;border-radius:11px;background:#fff;color:var(--c);font:700 14px Montserrat,sans-serif;font-style:normal}
+.acceso[style*="--t"] em{color:#7a4a00}
+.acceso mark{margin-left:6px;padding:1px 7px;border-radius:5px;background:var(--c);color:#fff;font-size:11px;letter-spacing:.06em;vertical-align:1px}
+.acceso[style*="--t"] mark{background:#7a4a00}
+@media(max-width:600px){.accesos{grid-template-columns:1fr 1fr;gap:10px}.acceso{min-height:230px;padding:14px;border-radius:16px}.acceso b{font-size:16px;overflow-wrap:anywhere}.acceso small{font-size:13px}.acceso em{font-size:13px;padding:9px 4px}}
+.odometro{width:max-content;margin:-16px 0 10px auto;text-align:center}
+.odometro span{display:block;font:700 13px Montserrat,sans-serif;text-transform:uppercase;margin-bottom:3px}
+.odometro div{display:flex;gap:4px;padding:5px 8px;border-radius:6px;background:#120203;border:1px solid #3a1013;box-shadow:inset 0 0 10px #000}
+.odometro svg{width:10px;height:19px;stroke:#3a0a0d;stroke-width:2.2;stroke-linecap:round;fill:none}
+.odometro .on{stroke:#ff2b2b;filter:drop-shadow(0 0 3px #ff1a1a)}
+.vacio{margin-top:24px;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:36px;text-align:center;color:var(--mut)}
+.abajo,.hojaMenu{display:none}
+.guia{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.guia h2{margin:14px 0 8px}
+.resultado{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--campo);overflow-wrap:anywhere}
+.resultado h3{font-size:15px;margin-bottom:6px;color:var(--green)}
+.resultado p{font-size:15px}
+.nota{margin-top:10px;padding:10px 14px;border-left:3px solid var(--green);background:#12b88614;border-radius:8px}
+.ficha{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.ficha ul{margin:8px 0 10px;padding-left:20px}
+.ficha p{margin-bottom:8px;font-size:14px}
+.ficha a{display:block;color:var(--enlace);font-size:14px}
+.filtros+div:empty+.ficha{margin-top:0;padding-top:0;border:0}
+.filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.campo{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut)}
+.campo input,.campo select{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--campo);color:var(--tx);font:16px Barlow,sans-serif}
+.campo input:focus,.campo select:focus{outline:2px solid var(--blue);border-color:transparent}
+.opcion{display:block;width:100%;text-align:left;margin-top:10px;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--campo)}
+.opcion:hover{border-color:var(--green)}
+.guia .salir{margin-top:18px;background:none}
+[hidden]{display:none!important}
+@media(max-width:800px){
+aside{display:none}
+.abajo{display:flex;justify-content:space-around;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--barra);border-top:1px solid var(--line);padding:9px 0 calc(9px + env(safe-area-inset-bottom,0px))}
+.abajo>*{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;font:700 10px Montserrat;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.abajo .on{color:var(--green)}
+.hojaMenu.abierta{display:block;position:fixed;left:10px;right:10px;bottom:72px;z-index:6;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;max-height:70dvh;overflow:auto}
+}
+@media(max-width:420px){.logo small{letter-spacing:.14em;white-space:nowrap}}
+body.portada main{padding-bottom:40px}
+.caras{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px}
+.cara{min-height:96px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--tx);font:700 17px Montserrat,sans-serif}
+.cara:hover{border-color:var(--blue)}
+.cara[aria-pressed="true"]{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box}
+.caras[hidden]{display:none}
+.caraModelo{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:18px}
+.plan ul{margin:14px 0;padding-left:20px;line-height:1.9}
+.plan .precio{font:800 30px Montserrat,sans-serif}
+.plan .accion{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.plan .accion img{width:30px;height:30px;margin:-6px 0;flex:none}
+.ficha-placa{margin-top:18px;max-width:900px}
+.ficha-placa img{display:block;width:100%;border-radius:16px}
+.reporte{max-width:640px}
+.reporte .campo{margin-bottom:14px}
+.reporte textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--campo);color:var(--tx);font:16px Barlow,sans-serif;resize:vertical}
+.reporte textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.reporte .captura{display:block;max-width:100%;max-height:220px;border-radius:10px}
+.reporte .captura[hidden]{display:none}
+.filtros.una{grid-template-columns:minmax(0,520px)}
+.filtros[hidden]{display:none}
+#panic .caras{margin-top:0}
+.accion{display:block;margin-top:14px;padding:12px 28px;border:0;border-radius:11px;background:var(--grad);color:#fff;font:700 15px Montserrat,sans-serif;cursor:pointer}
+.caraModelo .campo{flex:1;min-width:200px;max-width:420px}
+#caraVer{padding:11px 20px;border:0;border-radius:10px;background:var(--grad);color:#fff;font:700 15px Montserrat,sans-serif}
+#caraVer:hover{filter:brightness(1.12)}
+.ausp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ausp a{display:block;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--tx);text-decoration:none}
+.ausp a:hover{border-color:var(--blue)}
+.ausp b{display:block;font:800 19px Montserrat,sans-serif;margin-bottom:4px}
+.ausp .marca{display:flex;align-items:center;justify-content:center;height:72px;border-radius:12px;padding:12px;margin-bottom:10px}
+.ausp .marca img{max-width:100%;height:44px;object-fit:contain}
+.marca .en-claro,.union .letras{display:none}
+:root[data-tema="claro"] .marca .en-claro{display:block}
+:root[data-tema="claro"] .marca .en-oscuro{display:none}
+/* Union Tools trae las letras blancas: en claro se pintan de negro y el simbolo conserva su color */
+.union{position:relative;display:block}
+.union img{display:block}
+.union .letras{position:absolute;inset:0;margin:auto;filter:brightness(0);clip-path:inset(0 0 0 19%)}
+:root[data-tema="claro"] .union img:first-child{clip-path:inset(0 81% 0 0)}
+:root[data-tema="claro"] .union .letras{display:block}
+.marca .ifix{height:34px;width:auto;color:var(--tx)}
+.ausp small{color:var(--mut);font-size:15px}
+</style>
+<link rel="stylesheet" href="movimiento.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html">
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="gm" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#0a78ff"/><stop offset="1" stop-color="#12b886"/></linearGradient></defs>
+      <g transform="translate(9 0) skewX(-10)" stroke="url(#gm)" stroke-width="8"><path d="M27 19H10v28h16V33h-8M36 51V19l10 15 10-15v32"/></g></svg>
+    <div>Gonzalo Monzon<small>Diagnóstico en iPhone</small></div>
+  </a>
+  <div style="display:flex;gap:10px;align-items:center"><button class="btema" id="tema"></button><a class="salir" href="index.html">Salir</a></div>
+</header>
+
+<div class="cuerpo">
+  <aside>
+    <div class="titulo"><span>Herramientas</span><button class="plegar" id="plegar" aria-label="Contraer menú">«</button></div>
+    <nav id="lateral"></nav>
+  </aside>
+  <main>
+    <div class="hoja">
+      <div class="odometro" role="status"><span>Consultas</span><div id="total"></div></div>
+      <section id="inicio">
+        <div class="fecha" id="fecha"></div>
+        <h1 id="saludo"></h1>
+        <p class="sub">¿Qué vamos a reparar hoy? Elegí una herramienta.</p>
+        
+        <div class="accesos" id="accesos"></div>
+        <h2>Patrocinadores</h2><p class="sub">Empresas que acompa&ntilde;an la plataforma. Conoc&eacute; m&aacute;s de ellas visitando su web.</p>
+        <div class="ausp">
+      <a href="https://www.instagram.com/ifix.sanmiguel/" target="_blank" rel="noopener sponsored"><span class="marca"><svg class="ifix" viewBox="680 372 663 299" role="img" aria-label="iFix"><g fill="currentColor"><ellipse cx="710.7" cy="401" rx="30.6" ry="28"/><rect x="686" y="461.5" width="49.3" height="208.3"/><path d="M796.7 394H985.8V439.2H847.2V518.9H966.8V561.5H847.2V669.8H796.7Z"/><ellipse cx="1050.7" cy="401" rx="30.6" ry="28"/><rect x="1026" y="461.5" width="49.3" height="208.3"/></g><path fill="#006cff" d="M1109.3 462.3H1168.1L1255 566.5L1168.1 671H1109.3L1196.3 566.5Z"/><path fill="#04a56a" d="M1283.6 462.3H1342.4L1269.8 549.3L1240.2 514.2ZM1269.8 583.8L1342.4 671H1283.6L1240.2 619Z"/></svg></span><small>Servicio t&eacute;cnico en San Miguel. Seguilos en Instagram: @ifix.sanmiguel.</small></a>
+      <a href="https://sistemaloop.com/" target="_blank" rel="noopener sponsored"><span class="marca"><img class="en-claro" src="logo-sistemaloop-claro.svg" alt="SistemaLoop"><img class="en-oscuro" src="logo-sistemaloop-oscuro.svg" alt="SistemaLoop"></span><small>Sistema de gesti&oacute;n para locales de celulares y servicio t&eacute;cnico.</small></a>
+      <a href="https://www.uniontools.com.ar/" target="_blank" rel="noopener sponsored"><span class="marca"><span class="union"><img src="logo-uniontools.webp" alt="Union Tools"><img class="letras" src="logo-uniontools.webp" alt=""></span></span><small>Herramientas, repuestos e insumos para t&eacute;cnicos de celulares.</small></a>
+    </div>
+      <a class="pie-reporte" href="#reportar">Reportar un error</a>
+      </section>
+      <section id="otra" hidden>
+        <h1 id="oTitulo"></h1>
+        <p class="sub" id="oTexto"></p>
+        <div class="vacio" id="oVacio">Esta herramienta todavía no tiene contenido.</div>
+        <div class="card guia" id="guia" hidden></div>
+        <div class="card guia" id="panic" hidden></div>
+        <div class="card guia plan" id="plan" hidden>
+          <h2>Plan PRO mensual</h2>
+          <p class="precio" id="planPrecio" hidden></p>
+          <ul>
+            <li>Analizador de Panic Full</li>
+            <li>Asistente de reparaci&oacute;n</li>
+            <li>BoardView (en preparaci&oacute;n)</li>
+          </ul>
+          <a class="accion" id="planPagar" target="_blank" rel="noopener">Suscribirme con Mercado Pago<img src="logo-mercadopago.svg" alt=""></a>
+          <p class="sub" id="planAviso" role="status" hidden></p>
+        </div>
+        <div class="card guia reporte" id="reporte" hidden></div>
+        <div id="caras" hidden>
+          <div class="caras">
+            <button class="cara" data-cara="Cara A / Placa CPU" aria-pressed="false">Cara A / Placa CPU</button>
+            <button class="cara" data-cara="Cara B / Placa RF" aria-pressed="false">Cara B / Placa RF</button>
+          </div>
+          <div class="caraModelo" id="caraCampo" hidden><div class="campo"><label for="caraModelo">Modelo</label><select id="caraModelo"></select></div><button id="caraVer">Ver información</button></div>
+          <div class="vacio" id="caraVacia" role="status" hidden></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="hojaMenu" id="hojaMenu"></div>
+<nav class="abajo" id="abajo"></nav>
+
+<script>
+const $ = ( id ) => document.getElementById( id );
+const icono = ( d ) => `<svg class="i" viewBox="0 0 24 24"><path d="${ d }"/></svg>`;
+
+// Herramientas que llevan la etiqueta PRO (plan pago). Es solo un aviso: todavía no bloquea el acceso.
+const pro = [ 'panic', 'asistente', 'boardview' ];
+
+// Recuadros del inicio: id, nombre, texto, ícono, color de fondo, color de texto (si el fondo es claro)
+const accesos = [
+	[ 'poweron', 'Botón Power en placa', 'Localizá la señal del botón de encendido en la placa.', 'M12 3v8M7 6a8 8 0 1 0 10 0', '#087f63' ],
+	[ 'dfu', 'Force DFU', 'Localizá el punto de Force DFU.', 'M12 3v11M7 10l5 5 5-5M5 21h14', '#c62f2f' ],
+	[ 'panic', 'Analizador de Panic Full', 'Buscá el código del reporte y mirá qué revisar.', 'M6 3h9l4 4v14H6zM14 3v5h5M9 13l-2 2 2 2M15 13l2 2-2 2', '#f4a012', '#fff' ],
+	[ 'swap', 'Swap cara A y B', 'Trabajo entre las dos caras de la placa.', 'M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4', '#6d43c0' ],
+	[ 'asistente', 'Asistente de reparación', 'Guía paso a paso según el modelo.', 'M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2M19 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z', '#0866d6' ],
+	[ 'boardview', 'BoardView', 'Esquema y vista de placa.', 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', '#1d3a5f' ],
+	[ 'cronicas', 'Fallas en serie / crónicas', 'Fallas habituales de enfrentar organizadas por modelo.', 'M12 3l10 18H2zM12 10v5M12 18v.5', '#b4286e' ],
+];
+// Las herramientas PRO van siempre al final, en los recuadros y en el menú
+accesos.sort( ( a, b ) => pro.includes( a[ 0 ] ) - pro.includes( b[ 0 ] ) );
+
+// Menú lateral: Inicio, las mismas herramientas de los recuadros y el pase a PRO
+const menus = [
+	[ 'inicio', 'Inicio', 'Panel principal.', 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10' ],
+	...accesos,
+	[ 'planes', 'Pasar a PRO', 'Planes de acceso a la plataforma.', 'M3 8l4 3 5-7 5 7 4-3-2 11H5z' ],
+	[ 'reportar', 'Reportar un error', 'Contanos qué falló o qué modelo necesitás.', 'M4 5h16v11H9l-5 4zM12 8v3M12 13.5v.5' ],
+];
+
+// coronita de las herramientas del plan PRO (mismo dibujo que "Pasar a PRO")
+const corona = '<svg class="i corona" viewBox="0 0 24 24" role="img" aria-label="Plan PRO"><path d="M3 8l4 3 5-7 5 7 4-3-2 11H5z"/></svg>';
+
+const enlace = ( [ id, nombre, , d, color, tinta ] ) => `<a class="item${ color ? ' color' : '' }${ id === 'planes' || id === 'reportar' ? ' aparte' : '' }" href="#${ id }" title="${ nombre }"${ color ? ` style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }"` : '' }>${ icono( d ) }<span>${ nombre }</span>${ pro.includes( id ) ? corona : '' }</a>`;
+$( 'lateral' ).innerHTML = $( 'hojaMenu' ).innerHTML = menus.map( enlace ).join( '' );
+$( 'accesos' ).innerHTML = accesos.map( ( [ id, nombre, texto, d, color, tinta ] ) => `<a class="acceso" href="#${ id }" style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }">${ icono( d ) }<b>${ nombre }</b><small>${ texto }</small><em>Ingresar${ pro.includes( id ) ? ' <mark>PRO</mark>' : '' }</em></a>` ).join( '' );
+$( 'abajo' ).innerHTML = `<a href="#inicio">${ icono( menus[ 0 ][ 3 ] ) }Inicio</a><button id="mas">${ icono( 'M4 6h16M4 12h16M4 18h16' ) }Herramientas</button>`;
+
+let leerTotal = () => null;
+let sumar = () => {};
+
+// El contador suma con "Ver información" (herramientas gratis) y con las consultas dentro de las PRO
+document.addEventListener( 'click', ( e ) => {
+	if ( e.target.closest( '#guia button' ) ) sumar( location.hash.slice( 1 ) );
+}, true );
+// Dígito de 7 segmentos: a arriba, b y c a la derecha, d abajo, e y f a la izquierda, g al medio
+const segmentos = { a: 'M3 2h8', b: 'M12 4v7', c: 'M12 15v7', d: 'M3 24h8', e: 'M2 15v7', f: 'M2 4v7', g: 'M3 13h8' };
+const encendidos = [ 'abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg' ];
+const digito = ( c ) => `<svg viewBox="0 0 14 26" aria-hidden="true">${ Object.entries( segmentos ).map( ( [ s, d ] ) => `<path d="${ d }"${ ( encendidos[ c ] ?? 'g' ).includes( s ) ? ' class="on"' : '' }/>` ).join( '' ) }</svg>`;
+
+function pintarCuentas() {
+	const total = leerTotal();
+	$( 'total' ).innerHTML = [ ...( total === null ? '-----' : String( total ).padStart( 5, '0' ) ) ].map( digito ).join( '' );
+	$( 'total' ).setAttribute( 'aria-label', total ?? 'sin datos' );
+}
+
+function mostrar() {
+	pintarCuentas();
+	const id = location.hash.slice( 1 ) || 'inicio';
+	const actual = [ ...menus, ...accesos ].find( ( m ) => m[ 0 ] === id ) || menus[ 0 ];
+	const esInicio = actual[ 0 ] === 'inicio';
+	document.body.classList.toggle( 'portada', esInicio ); // en el inicio no hay barra lateral
+	$( 'inicio' ).hidden = ! esInicio;
+	$( 'otra' ).hidden = esInicio;
+	$( 'oTitulo' ).textContent = actual[ 1 ];
+	$( 'oTexto' ).textContent = actual[ 2 ];
+	document.querySelectorAll( '.item, .abajo a' ).forEach( ( a ) => a.classList.toggle( 'on', a.getAttribute( 'href' ) === '#' + actual[ 0 ] ) );
+	$( 'hojaMenu' ).classList.remove( 'abierta' );
+	const conGuia = actual[ 0 ] === 'asistente';
+	$( 'guia' ).hidden = ! conGuia;
+	$( 'panic' ).hidden = actual[ 0 ] !== 'panic';
+	const esGratis = accesos.some( ( a ) => a[ 0 ] === actual[ 0 ] ) && ! pro.includes( actual[ 0 ] );
+	$( 'oVacio' ).hidden = conGuia || actual[ 0 ] === 'panic' || actual[ 0 ] === 'planes' || actual[ 0 ] === 'reportar' || esGratis;
+	$( 'reporte' ).hidden = actual[ 0 ] !== 'reportar';
+	$( 'plan' ).hidden = actual[ 0 ] !== 'planes';
+	prepararConsulta( esGratis ? actual : null );
+}
+
+import( './contador.js' ).then( ( m ) => {
+	leerTotal = m.leerTotal;
+	sumar = m.sumar;
+	pintarCuentas();
+} );
+addEventListener( 'consulta', pintarCuentas );
+import( './guia.js' ).then( ( m ) => m.montarGuia( $( 'guia' ) ) );
+import( './panic.js' ).then( ( m ) => m.montarPanic( $( 'panic' ) ) );
+
+const ahora = new Date();
+const hora = ahora.getHours();
+$( 'saludo' ).textContent = ( hora >= 6 && hora < 13 ? 'Buenos días' : hora >= 13 && hora < 20 ? 'Buenas tardes' : 'Buenas noches' ) + ', Gonzalo';
+$( 'fecha' ).textContent = ahora.toLocaleDateString( 'es-AR', { weekday: 'long', day: 'numeric', month: 'long' } );
+$( 'plegar' ).onclick = () => $( 'plegar' ).textContent = document.body.classList.toggle( 'chico' ) ? '»' : '«';
+$( 'mas' ).onclick = () => $( 'hojaMenu' ).classList.toggle( 'abierta' );
+// Herramientas gratis: desplegable de modelos y botón "Ver información". En Swap se elige antes la cara.
+let herramienta = null;
+let cara = '';
+let modelos = [];
+const menuModelo = $( 'caraModelo' );
+
+function llenarModelos() {
+	// El Air se agrega mas adelante. SE y Duo tienen placa de una sola capa: en Swap no hay caras que separar.
+	const fuera = herramienta?.[ 0 ] === 'swap' ? /SE|Duo|Air/ : /Air/;
+	const lista = modelos.filter( ( m ) => ! fuera.test( m ) );
+	menuModelo.replaceChildren( new Option( 'Eleg\u00ed un modelo', '' ), ...lista.map( ( m ) => new Option( m, m ) ) );
+}
+
+function verCampo() {
+	$( 'caraCampo' ).hidden = herramienta?.[ 0 ] === 'swap' && ! cara;
+	$( 'caraVacia' ).hidden = true; // la informacion aparece recien al tocar el boton
+}
+
+function prepararConsulta( actual ) {
+	herramienta = actual;
+	cara = '';
+	$( 'caras' ).hidden = ! actual;
+	document.querySelector( '#caras .caras' ).hidden = actual?.[ 0 ] !== 'swap';
+	document.querySelectorAll( '#caras .cara' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', false ) );
+	llenarModelos();
+	verCampo();
+}
+
+import( './guia.js' ).then( ( m ) => {
+	modelos = m.modelos;
+	llenarModelos();
+} );
+
+// Información ya cargada: herramienta y modelo -> diagrama
+const fichas = { 'poweron|iPhone 11': 'placas/power-j7700.svg?v=2' };
+
+$( 'caraVer' ).onclick = () => {
+	const modelo = menuModelo.value;
+	$( 'caraVacia' ).hidden = false;
+	$( 'caraVacia' ).textContent = modelo
+		? `${ modelo } \u00b7 ${ cara || herramienta[ 1 ] }: todav\u00eda no tiene informaci\u00f3n cargada.`
+		: 'Primero eleg\u00ed un modelo.';
+	const dibujo = fichas[ herramienta[ 0 ] + '|' + modelo ];
+	$( 'caraVacia' ).className = dibujo ? 'ficha-placa' : 'vacio';
+	if ( dibujo ) $( 'caraVacia' ).innerHTML = `<a href="${ dibujo }" target="_blank" rel="noopener"><img src="${ dibujo }" alt="${ herramienta[ 1 ] } en ${ modelo }: J7700 pin 1, diodo 0,395 V, voltaje 1,765 V"></a><p class="sub">Tocá la imagen para verla en grande.</p>`;
+	if ( modelo ) sumar( herramienta[ 0 ] );
+};
+
+document.querySelectorAll( '#caras .cara' ).forEach( ( boton ) => boton.onclick = () => {
+	document.querySelectorAll( '#caras .cara' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', b === boton ) );
+	cara = boton.dataset.cara;
+	verCampo();
+} );
+
+menuModelo.onchange = verCampo;
+
+// Suscripción mensual: pegar acá el enlace del plan creado en Mercado Pago y el precio (ej.: '$ 5.000 por mes')
+const MERCADOPAGO_LINK = '';
+const PRECIO_PRO = '';
+$( 'planPrecio' ).textContent = PRECIO_PRO;
+$( 'planPrecio' ).hidden = ! PRECIO_PRO;
+if ( /^https:\/\/(www\.mercadopago\.com(\.ar)?|mpago\.la)\//.test( MERCADOPAGO_LINK ) ) $( 'planPagar' ).href = MERCADOPAGO_LINK;
+else {
+	$( 'planPagar' ).href = '#planes';
+	$( 'planPagar' ).removeAttribute( 'target' );
+	$( 'planPagar' ).onclick = () => {
+		$( 'planAviso' ).hidden = false;
+		$( 'planAviso' ).textContent = 'El pago todav\u00eda no est\u00e1 habilitado.';
+	};
+}
+
+import( './reporte.js' ).then( ( m ) => m.montarReporte( $( 'reporte' ) ) );
+
+addEventListener( 'hashchange', mostrar );
+mostrar();
+</script>
+</body>
+</html>
