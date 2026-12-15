@@ -193,7 +193,6 @@ body.portada main{padding-bottom:40px}
 .prov .marca img.cuadrado{height:72px;border-radius:10px}
 .prov .marca:has(img.claro){background:#fff}
 .prov .marca:has(img.oscuro){background:#14181f}
-.prov .marca .palabra{font:800 26px Montserrat,sans-serif;letter-spacing:.12em}
 .prov h3{font-size:18px;margin-bottom:8px}
 .prov .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .prov .tags span{padding:2px 9px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mut)}
@@ -378,8 +377,11 @@ const proveedores = [
 	},
 	{
 		nombre: 'C-Parts',
-		logo: '<span class="palabra">CPARTS</span>',
+		logo: '<img class="cuadrado" src="logo-cparts.png" alt="C-Parts">',
 		rubros: [ 'Repuestos', 'Circuitos integrados', 'Venta minorista y mayorista' ],
+		telefono: '11 7362-3928',
+		whatsapp: '5491173623928',
+		email: 'c.partsmayorista@gmail.com',
 		web: 'https://cparts.vercel.app/es',
 		envios: 'Andreani a todo el país y motomensajería en CABA y alrededores',
 		revisado: '15/12/2026',
