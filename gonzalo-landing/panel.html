@@ -192,6 +192,7 @@ body.portada main{padding-bottom:40px}
 .prov .marca{display:flex;align-items:center;justify-content:center;height:72px;border-radius:12px;padding:12px;margin-bottom:10px}
 .prov .marca img{max-width:100%;height:48px;object-fit:contain}
 .prov .marca img.alto{height:64px}
+.prov .marca img.chico{height:44px}
 /* Cada logo tiene su versiÃ³n para tema oscuro (por defecto) y claro. */
 .prov .marca img.t-claro,:root[data-tema="claro"] .prov .marca img.t-oscuro{display:none}
 :root[data-tema="claro"] .prov .marca img.t-claro{display:block}
@@ -366,7 +367,7 @@ const proveedores = [
 	},
 	{
 		nombre: 'Cokocell',
-		logo: '<img class="alto" src="logo-cokocell.png" alt="Cokocell">',
+		logo: '<img class="chico" src="logo-cokocell.png" alt="Cokocell">',
 		rubros: [ 'Repuestos', 'Accesorios', 'iPhone, iPad, MacBook y Apple Watch' ],
 		direccion: 'José A. Cabrera 3568, 3.º piso',
 		ciudad: 'Buenos Aires (CABA)',
