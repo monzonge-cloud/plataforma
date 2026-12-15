@@ -62,8 +62,17 @@ body.chico aside .item{position:relative}
 body.chico aside .corona{position:absolute;top:2px;right:2px;width:11px;height:11px}
 .item.color.on svg.corona{color:inherit}
 aside .item.color{gap:10px;padding-inline:10px;font-size:15px}
+.ic{display:flex;align-items:center;justify-content:center;flex:none;border-radius:9px;background:color-mix(in srgb,currentColor 18%,transparent)}
+.item{padding:6px 10px}
+.item .ic{width:30px;height:30px}
+.acceso .ic{width:64px;height:64px;border-radius:16px}
+.acceso .ic .i{width:38px;height:38px}
+.acceso[href="#dfu"] .ic .i{width:56px;height:56px}
+body.chico aside .item{padding:6px;justify-content:center}
+body.chico aside .item .ic{width:34px;height:34px}
+body.chico aside .item .ic .i{width:22px;height:22px}
 body.chico aside{width:68px}
-body.chico aside span{display:none}
+body.chico aside span:not(.ic){display:none}
 body.chico .titulo{justify-content:center;padding-inline:0}
 main{flex:1;min-width:0;padding:40px 24px 110px}
 .hoja{max-width:900px;margin:auto}
@@ -251,6 +260,9 @@ body.portada main{padding-bottom:40px}
 <script>
 const $ = ( id ) => document.getElementById( id );
 const icono = ( d ) => `<svg class="i" viewBox="0 0 24 24"><path d="${ d }"/></svg>`;
+// Los iconos van dentro de un recuadro claro. Force DFU lleva las letras DFU solo en el recuadro grande del inicio (en el menú serían ilegibles).
+const iconoCaja = ( d, grande ) => `<span class="ic">${ grande || icono( d ) }</span>`;
+const dfuGrande = '<svg class="i" viewBox="0 0 24 24"><g stroke-width="1.5"><path d="M9 1h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zM12 17v2M10.5 19h3v2h-3zM12 21v2"/></g><g stroke-width="1"><path d="M12 5.5V3M10.8 4.2L12 3l1.2 1.2M8.4 8.5v4h.6c1 0 1.6-.8 1.6-2s-.6-2-1.6-2zM11.4 12.5v-4h2M11.4 10.5h1.6M14.2 8.5v2.8a1 1 0 0 0 2 0V8.5"/></g></svg>';
 
 // Herramientas que llevan la etiqueta PRO (plan pago). Es solo un aviso: todavía no bloquea el acceso.
 const pro = [ 'panic', 'asistente', 'boardview' ];
@@ -258,7 +270,7 @@ const pro = [ 'panic', 'asistente', 'boardview' ];
 // Recuadros del inicio: id, nombre, texto, ícono, color de fondo, color de texto (si el fondo es claro)
 const accesos = [
 	[ 'poweron', 'Botón Power en placa', 'Localizá la señal del botón de encendido en la placa.', 'M12 3v8M7 6a8 8 0 1 0 10 0', '#087f63' ],
-	[ 'dfu', 'Force DFU', 'Localizá el punto de Force DFU.', 'M12 3v11M7 10l5 5 5-5M5 21h14', '#c62f2f' ],
+	[ 'dfu', 'Force DFU', 'Localizá el punto de Force DFU.', 'M9 1h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zM12 11V5M9.8 7.2L12 5l2.2 2.2M12 17v2M10.5 19h3v2h-3zM12 21v2', '#c62f2f' ],
 	[ 'panic', 'Analizador de Panic Full', 'Buscá el código del reporte y mirá qué revisar.', 'M6 3h9l4 4v14H6zM14 3v5h5M9 13l-2 2 2 2M15 13l2 2-2 2', '#f4a012', '#fff' ],
 	[ 'swap', 'Swap cara A y B', 'Trabajo entre las dos caras de la placa.', 'M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4', '#6d43c0' ],
 	[ 'asistente', 'Asistente de reparación', 'Guía paso a paso según el modelo.', 'M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2M19 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z', '#0866d6' ],
@@ -285,7 +297,9 @@ const beta = [ 'datos', 'novedades' ];
 const etiquetaBeta = '<span class="beta">BETA</span>';
 const versiones = [
 	[ '0.1.1', '15/12/2026', 'Ajustes en la Biblioteca técnica', [
+		'Los iconos del menú y de los recuadros del inicio van dentro de un recuadro claro, para que se vean mejor con el menú contraído.',
 		'Nuevo icono de libro abierto para la Biblioteca técnica.',
+		'Nuevo icono de Force DFU: teléfono con cable conectado, flecha y letras DFU (en el menú, sin letras).',
 	] ],
 	[ '0.1.0', '15/12/2026', 'Biblioteca técnica', [
 		'Nuevo apartado Biblioteca técnica, con tres submenús: Board ID, Compatibilidad de circuitos y Nomenclatura NAND.',
@@ -299,9 +313,9 @@ const versiones = [
 // coronita de las herramientas del plan PRO (mismo dibujo que "Pasar a PRO")
 const corona = '<svg class="i corona" viewBox="0 0 24 24" role="img" aria-label="Plan PRO"><path d="M3 8l4 3 5-7 5 7 4-3-2 11H5z"/></svg>';
 
-const enlace = ( [ id, nombre, , d, color, tinta ] ) => `<a class="item${ color ? ' color' : '' }${ id === 'planes' || id === 'reportar' ? ' aparte' : '' }" href="#${ id }" title="${ nombre }"${ color ? ` style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }"` : '' }>${ icono( d ) }<span>${ nombre }</span>${ beta.includes( id ) ? etiquetaBeta : '' }${ pro.includes( id ) ? corona : '' }</a>`;
+const enlace = ( [ id, nombre, , d, color, tinta ] ) => `<a class="item${ color ? ' color' : '' }${ id === 'planes' || id === 'reportar' ? ' aparte' : '' }" href="#${ id }" title="${ nombre }"${ color ? ` style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }"` : '' }>${ iconoCaja( d ) }<span>${ nombre }</span>${ beta.includes( id ) ? etiquetaBeta : '' }${ pro.includes( id ) ? corona : '' }</a>`;
 $( 'lateral' ).innerHTML = $( 'hojaMenu' ).innerHTML = menus.map( enlace ).join( '' );
-$( 'accesos' ).innerHTML = accesos.map( ( [ id, nombre, texto, d, color, tinta ] ) => `<a class="acceso" href="#${ id }" style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }">${ icono( d ) }<b>${ nombre }${ beta.includes( id ) ? etiquetaBeta : '' }</b><small>${ texto }</small><em>Ingresar${ pro.includes( id ) ? ' <mark>PRO</mark>' : '' }</em></a>` ).join( '' );
+$( 'accesos' ).innerHTML = accesos.map( ( [ id, nombre, texto, d, color, tinta ] ) => `<a class="acceso" href="#${ id }" style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }">${ iconoCaja( d, id === 'dfu' ? dfuGrande : '' ) }<b>${ nombre }${ beta.includes( id ) ? etiquetaBeta : '' }</b><small>${ texto }</small><em>Ingresar${ pro.includes( id ) ? ' <mark>PRO</mark>' : '' }</em></a>` ).join( '' );
 $( 'abajo' ).innerHTML = `<a href="#inicio">${ icono( menus[ 0 ][ 3 ] ) }Inicio</a><button id="mas">${ icono( 'M4 6h16M4 12h16M4 18h16' ) }Herramientas</button>`;
 
 $( 'ver' ).innerHTML = `<span class="vn">v${ versiones[ 0 ][ 0 ] }</span>${ etiquetaBeta }`;
