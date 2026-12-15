@@ -184,7 +184,8 @@ body.portada main{padding-bottom:40px}
 .provBtn .i{width:18px;height:18px}
 @media(max-width:600px){.provBtn{padding:7px 8px}.provBtn span{display:none}}
 @media(max-width:420px){.top{padding:0 10px}.top>div{gap:6px!important}.top .ver{margin-right:0}.top .salir{padding:7px 10px}.logo{letter-spacing:.08em;gap:7px}.top .logo small{display:none}.logo svg{width:30px;height:30px}}
-.pais{display:inline-block;padding:4px 12px;border:1px solid var(--green);border-radius:999px;color:var(--green);font:700 12px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pais svg{width:21px;height:14px;border-radius:2px;flex:none}
+.pais{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border:1px solid var(--green);border-radius:999px;color:var(--green);font:700 12px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .provs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}
 .prov{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow-wrap:anywhere}
 .prov[hidden]{display:none}
@@ -409,19 +410,6 @@ const proveedores = [
 		revisado: '15/12/2026',
 	},
 	{
-		nombre: 'BH Tech',
-		logo: '<img class="claro" src="https://bhtech.com.ar/wp-content/uploads/2026/04/5.-BH-Tech-Imagotipo-e1785206672461-768x156.png" alt="BH Tech">',
-		rubros: [ 'Repuestos', 'Herramientas', 'Accesorios' ],
-		ciudad: 'Belgrano, Buenos Aires (CABA)',
-		telefono: '11 7152-6628',
-		whatsapp: '5491171526628',
-		web: 'https://bhtech.com.ar/',
-		instagram: 'bhtech.ba',
-		horario: 'Lunes a viernes de 10 a 18. Sábados de 10 a 14.',
-		envios: 'A todo el país',
-		revisado: '15/12/2026',
-	},
-	{
 		nombre: 'Vanacell',
 		logo: '<img class="cuadrado" src="https://d22fxaf9t8d39k.cloudfront.net/31986921976e770262bf549ac8029a843c685dacd3abc03817a7dd5b5320a6d3297808.gif" alt="Vanacell">',
 		rubros: [ 'Herramientas', 'Insumos' ],
@@ -432,6 +420,19 @@ const proveedores = [
 		email: 'gastonvanadia@hotmail.com',
 		web: 'https://www.vanacell.com.ar/',
 		instagram: 'gastonvanadia',
+		revisado: '15/12/2026',
+	},
+	{
+		nombre: 'BH Tech',
+		logo: '<img class="claro" src="https://bhtech.com.ar/wp-content/uploads/2026/04/5.-BH-Tech-Imagotipo-e1785206672461-768x156.png" alt="BH Tech">',
+		rubros: [ 'Repuestos', 'Herramientas', 'Accesorios' ],
+		ciudad: 'Belgrano, Buenos Aires (CABA)',
+		telefono: '11 7152-6628',
+		whatsapp: '5491171526628',
+		web: 'https://bhtech.com.ar/',
+		instagram: 'bhtech.ba',
+		horario: 'Lunes a viernes de 10 a 18. Sábados de 10 a 14.',
+		envios: 'A todo el país',
 		revisado: '15/12/2026',
 	},
 	{
@@ -464,7 +465,7 @@ const fichaProveedor = ( p ) => {
 	].filter( ( [ , v ] ) => v );
 	return `<article class="prov"><div class="marca">${ p.logo || '' }</div><h3>${ p.nombre }</h3><div class="tags">${ p.rubros.map( ( r ) => `<span>${ r }</span>` ).join( '' ) }</div><dl>${ datos.map( ( [ k, v ] ) => `<dt>${ k }</dt><dd>${ v }</dd>` ).join( '' ) }</dl><p class="sub" style="margin-top:12px;font-size:13px">Datos revisados el ${ p.revisado }</p></article>`;
 };
-$( 'proveedores' ).innerHTML = `<p style="margin-top:14px"><span class="pais">Solo Argentina</span></p>
+$( 'proveedores' ).innerHTML = `<p style="margin-top:14px"><span class="pais"><svg viewBox="0 0 9 6" aria-hidden="true"><path fill="#74acdf" d="M0 0h9v6H0z"/><path fill="#fff" d="M0 2h9v2H0z"/><circle cx="4.5" cy="3" r=".7" fill="#f6b40e"/></svg>Solo Argentina</span></p>
 	<label class="campo" style="margin-top:16px;max-width:420px">Buscar por nombre, rubro o ciudad<input id="provBuscar" type="search" placeholder="Ej.: repuestos o Córdoba" autocomplete="off"></label>
 	<div class="provs">${ proveedores.map( fichaProveedor ).join( '' ) }</div>
 	<p class="sub" id="provVacio" style="margin-top:16px" hidden>No hay proveedores que coincidan.</p>
