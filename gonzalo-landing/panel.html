@@ -28,7 +28,14 @@ aside{width:274px;flex:none;border-right:1px solid var(--line);padding:16px 10px
 aside{display:flex;flex-direction:column}
 #lateral{flex:1;display:flex;flex-direction:column}
 #lateral .item{flex-shrink:0}
-#lateral .item[href="#reportar"]{margin-top:auto}
+#lateral .item[href="#novedades"]{margin-top:auto}
+#lateral .item[href="#reportar"]{margin-top:0}
+.version{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.version:first-of-type{margin-top:6px;padding-top:0;border-top:0}
+.version h3{margin:0 0 6px;font:700 16px Montserrat,sans-serif}
+.version time{display:block;margin-bottom:6px;font-size:13px;color:var(--mut)}
+.version ul{margin:0;padding-left:20px}
+.version li{margin:4px 0}
 .pie-reporte{display:block;width:max-content;margin:28px auto 0;padding:10px 18px;border:1px solid var(--line);border-radius:10px;color:var(--mut);text-decoration:none}
 .pie-reporte:hover{border-color:var(--blue);color:var(--tx)}
 .titulo{display:flex;justify-content:space-between;align-items:center;font:700 11px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:0 10px 10px}
@@ -190,7 +197,8 @@ body.portada main{padding-bottom:40px}
       <a href="https://sistemaloop.com/" target="_blank" rel="noopener sponsored"><span class="marca"><img class="en-claro" src="logo-sistemaloop-claro.svg" alt="SistemaLoop"><img class="en-oscuro" src="logo-sistemaloop-oscuro.svg" alt="SistemaLoop"></span><small>Sistema de gesti&oacute;n para locales de celulares y servicio t&eacute;cnico.</small></a>
       <a href="https://www.uniontools.com.ar/" target="_blank" rel="noopener sponsored"><span class="marca"><span class="union"><img src="logo-uniontools.webp" alt="Union Tools"><img class="letras" src="logo-uniontools.webp" alt=""></span></span><small>Herramientas, repuestos e insumos para t&eacute;cnicos de celulares.</small></a>
     </div>
-      <a class="pie-reporte" href="#reportar">Reportar un error</a>
+      <a class="pie-reporte" href="#novedades">Notas de versión</a>
+      <a class="pie-reporte" href="#reportar" style="margin-top:12px">Reportar un error</a>
       </section>
       <section id="otra" hidden>
         <h1 id="oTitulo"></h1>
@@ -210,6 +218,7 @@ body.portada main{padding-bottom:40px}
           <p class="sub" id="planAviso" role="status" hidden></p>
         </div>
         <div class="card guia reporte" id="reporte" hidden></div>
+        <div class="card guia" id="novedades" hidden></div>
         <div id="datos" hidden>
           <div class="caras">
             <button class="cara" data-sub="Board ID" aria-pressed="false">Board ID</button>
@@ -260,7 +269,19 @@ const menus = [
 	[ 'inicio', 'Inicio', 'Panel principal.', 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10' ],
 	...accesos,
 	[ 'planes', 'Pasar a PRO', 'Planes de acceso a la plataforma.', 'M3 8l4 3 5-7 5 7 4-3-2 11H5z' ],
+	[ 'novedades', 'Notas de versión', 'Qué se agregó o se actualizó en la plataforma.', 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7' ],
 	[ 'reportar', 'Reportar un error', 'Contanos qué falló o qué modelo necesitás.', 'M4 5h16v11H9l-5 4zM12 8v3M12 13.5v.5' ],
+];
+
+// Notas de versión: la más nueva primero. Cada vez que se sube contenido nuevo o se actualiza algo, se suma acá una entrada: [ fecha, título, [ novedades ] ].
+const versiones = [
+	[ '15/12/2026', 'Biblioteca técnica', [
+		'Nuevo apartado Biblioteca técnica, con tres submenús: Board ID, Compatibilidad de circuitos y Nomenclatura NAND.',
+		'Board ID: tabla de 36 modelos (del iPhone 6s al iPhone 16 Pro Max) con buscador por modelo o board ID.',
+		'Nomenclatura NAND: información general (fabricantes, interfaz y emparejamiento) y buscador de memorias por código, con 13 memorias cargadas.',
+		'Compatibilidad de circuitos: todavía sin información cargada.',
+		'Nuevo apartado Notas de versión.',
+	] ],
 ];
 
 // coronita de las herramientas del plan PRO (mismo dibujo que "Pasar a PRO")
@@ -270,6 +291,8 @@ const enlace = ( [ id, nombre, , d, color, tinta ] ) => `<a class="item${ color 
 $( 'lateral' ).innerHTML = $( 'hojaMenu' ).innerHTML = menus.map( enlace ).join( '' );
 $( 'accesos' ).innerHTML = accesos.map( ( [ id, nombre, texto, d, color, tinta ] ) => `<a class="acceso" href="#${ id }" style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }">${ icono( d ) }<b>${ nombre }</b><small>${ texto }</small><em>Ingresar${ pro.includes( id ) ? ' <mark>PRO</mark>' : '' }</em></a>` ).join( '' );
 $( 'abajo' ).innerHTML = `<a href="#inicio">${ icono( menus[ 0 ][ 3 ] ) }Inicio</a><button id="mas">${ icono( 'M4 6h16M4 12h16M4 18h16' ) }Herramientas</button>`;
+
+$( 'novedades' ).innerHTML = versiones.map( ( [ fecha, titulo, items ] ) => `<div class="version"><h3>${ titulo }</h3><time>${ fecha }</time><ul>${ items.map( ( t ) => `<li>${ t }</li>` ).join( '' ) }</ul></div>` ).join( '' );
 
 let leerTotal = () => null;
 let sumar = () => {};
@@ -307,8 +330,9 @@ function mostrar() {
 	const esGratis = accesos.some( ( a ) => a[ 0 ] === actual[ 0 ] ) && ! pro.includes( actual[ 0 ] ) && actual[ 0 ] !== 'datos';
 	$( 'datos' ).hidden = actual[ 0 ] !== 'datos';
 	if ( actual[ 0 ] !== 'datos' ) { $( 'datosInfo' ).hidden = true; document.querySelectorAll( '#datos .cara' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', false ) ); }
-	$( 'oVacio' ).hidden = conGuia || actual[ 0 ] === 'datos' || actual[ 0 ] === 'panic' || actual[ 0 ] === 'planes' || actual[ 0 ] === 'reportar' || esGratis;
+	$( 'oVacio' ).hidden = conGuia || actual[ 0 ] === 'datos' || actual[ 0 ] === 'panic' || actual[ 0 ] === 'planes' || actual[ 0 ] === 'reportar' || actual[ 0 ] === 'novedades' || esGratis;
 	$( 'reporte' ).hidden = actual[ 0 ] !== 'reportar';
+	$( 'novedades' ).hidden = actual[ 0 ] !== 'novedades';
 	$( 'plan' ).hidden = actual[ 0 ] !== 'planes';
 	prepararConsulta( esGratis ? actual : null );
 }
