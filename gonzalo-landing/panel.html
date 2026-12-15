@@ -303,7 +303,7 @@ $( 'abajo' ).innerHTML = `<a href="#inicio">${ icono( menus[ 0 ][ 3 ] ) }Inicio<
 
 $( 'ver' ).innerHTML = `<span class="vn">v${ versiones[ 0 ][ 0 ] }</span>${ etiquetaBeta }`;
 $( 'ver' ).title = 'La plataforma está en BETA: todavía está en desarrollo. Ver notas de versión.';
-$( 'novedades' ).innerHTML = `<p class="nota" style="margin-top:0">La plataforma está en <b>BETA</b>: todavía está en desarrollo, así que puede haber cambios y errores. Si encontrás uno, avisanos desde "Reportar un error".</p>`
+$( 'novedades' ).innerHTML = `<p class="nota" style="margin-top:0">La plataforma está en <b>BETA</b>: todavía está en desarrollo, así que puede haber cambios y errores. Si encontrás uno, avisanos desde <a href="#reportar" style="text-decoration:underline;font-weight:600">Reportar un error</a>.</p>`
 	+ versiones.map( ( [ numero, fecha, titulo, items ] ) => `<div class="version"><h3>v${ numero } · ${ titulo }</h3><time>${ fecha }</time><ul>${ items.map( ( t ) => `<li>${ t }</li>` ).join( '' ) }</ul></div>` ).join( '' );
 
 let leerTotal = () => null;
