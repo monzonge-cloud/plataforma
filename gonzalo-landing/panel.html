@@ -80,6 +80,11 @@ h2{font-size:19px;margin:30px 0 14px}
 .abajo,.hojaMenu{display:none}
 .guia{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 .guia h2{margin:14px 0 8px}
+.tabla{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.tabla th,.tabla td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+.tabla th{color:var(--mut);font:600 13px Montserrat,sans-serif}
+.tabla td:nth-child(3){font-family:ui-monospace,Consolas,monospace;font-weight:700}
+.tablaWrap{overflow-x:auto}
 .resultado{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--campo);overflow-wrap:anywhere}
 .resultado h3{font-size:15px;margin-bottom:6px;color:var(--green)}
 .resultado p{font-size:15px}
@@ -377,6 +382,59 @@ menuModelo.onchange = verCampo;
 
 // Datos de placa: sub menus. Para sumar uno nuevo, agregar su boton en #datos y, cuando haya contenido, su entrada en subdatos.
 const subdatos = {}; // 'Board ID': '<html>', etc.
+
+// Board ID: [ modelo, identificador del equipo, board ID (configuración de placa), chip ]. Base inicial: confirmar cada dato antes de usarlo en un trabajo.
+const boardIds = [
+	[ 'iPhone 6s', 'iPhone8,1', 'N71AP', 'A9' ],
+	[ 'iPhone 6s Plus', 'iPhone8,2', 'N66AP', 'A9' ],
+	[ 'iPhone SE (1.ª gen.)', 'iPhone8,4', 'N69AP', 'A9' ],
+	[ 'iPhone 7', 'iPhone9,1 / 9,3', 'D10AP / D101AP', 'A10' ],
+	[ 'iPhone 7 Plus', 'iPhone9,2 / 9,4', 'D11AP / D111AP', 'A10' ],
+	[ 'iPhone 8', 'iPhone10,1 / 10,4', 'D20AP / D201AP', 'A11' ],
+	[ 'iPhone 8 Plus', 'iPhone10,2 / 10,5', 'D21AP / D211AP', 'A11' ],
+	[ 'iPhone X', 'iPhone10,3 / 10,6', 'D22AP / D221AP', 'A11' ],
+	[ 'iPhone XR', 'iPhone11,8', 'N841AP', 'A12' ],
+	[ 'iPhone XS', 'iPhone11,2', 'D321AP', 'A12' ],
+	[ 'iPhone XS Max', 'iPhone11,4 / 11,6', 'D331AP / D331pAP', 'A12' ],
+	[ 'iPhone 11', 'iPhone12,1', 'N104AP', 'A13' ],
+	[ 'iPhone 11 Pro', 'iPhone12,3', 'D421AP', 'A13' ],
+	[ 'iPhone 11 Pro Max', 'iPhone12,5', 'D431AP', 'A13' ],
+	[ 'iPhone SE (2.ª gen.)', 'iPhone12,8', 'D79AP', 'A13' ],
+	[ 'iPhone 12 mini', 'iPhone13,1', 'D52gAP', 'A14' ],
+	[ 'iPhone 12', 'iPhone13,2', 'D53gAP', 'A14' ],
+	[ 'iPhone 12 Pro', 'iPhone13,3', 'D53pAP', 'A14' ],
+	[ 'iPhone 12 Pro Max', 'iPhone13,4', 'D54pAP', 'A14' ],
+	[ 'iPhone 13 mini', 'iPhone14,4', 'D16AP', 'A15' ],
+	[ 'iPhone 13', 'iPhone14,5', 'D17AP', 'A15' ],
+	[ 'iPhone 13 Pro', 'iPhone14,2', 'D63AP', 'A15' ],
+	[ 'iPhone 13 Pro Max', 'iPhone14,3', 'D64AP', 'A15' ],
+	[ 'iPhone SE (3.ª gen.)', 'iPhone14,6', 'D49AP', 'A15' ],
+	[ 'iPhone 14', 'iPhone14,7', 'D27AP', 'A15' ],
+	[ 'iPhone 14 Plus', 'iPhone14,8', 'D28AP', 'A15' ],
+	[ 'iPhone 14 Pro', 'iPhone15,2', 'D73AP', 'A16' ],
+	[ 'iPhone 14 Pro Max', 'iPhone15,3', 'D74AP', 'A16' ],
+	[ 'iPhone 15', 'iPhone15,4', 'D37AP', 'A16' ],
+	[ 'iPhone 15 Plus', 'iPhone15,5', 'D38AP', 'A16' ],
+	[ 'iPhone 15 Pro', 'iPhone16,1', 'D83AP', 'A17 Pro' ],
+	[ 'iPhone 15 Pro Max', 'iPhone16,2', 'D84AP', 'A17 Pro' ],
+	[ 'iPhone 16', 'iPhone17,3', 'D47AP', 'A18' ],
+	[ 'iPhone 16 Plus', 'iPhone17,4', 'D48AP', 'A18' ],
+	[ 'iPhone 16 Pro', 'iPhone17,1', 'D93AP', 'A18 Pro' ],
+	[ 'iPhone 16 Pro Max', 'iPhone17,2', 'D94AP', 'A18 Pro' ],
+];
+subdatos[ 'Board ID' ] = `<h2>Board ID por modelo</h2>
+	<p class="nota" style="margin-top:0">El board ID es el nombre interno de la placa de cada modelo. Los modelos con dos valores tienen variantes según la región o el módem.</p>
+	<label class="campo" style="margin-top:14px">Buscar modelo o board ID<input id="boardFiltro" type="search" placeholder="Ej.: iPhone 11 o D421AP" autocomplete="off"></label>
+	<div class="tablaWrap"><table class="tabla"><thead><tr><th>Modelo</th><th>Identificador</th><th>Board ID</th><th>Chip</th></tr></thead><tbody id="boardCuerpo">${ boardIds.map( ( f ) => `<tr>${ f.map( ( c ) => `<td>${ c }</td>` ).join( '' ) }</tr>` ).join( '' ) }</tbody></table></div>
+	<p class="nota" id="boardVacio" hidden>No hay coincidencias.</p>
+	<p class="nota">Base inicial armada de memoria: confirmá cada dato antes de usarlo en un trabajo.</p>`;
+$( 'datosInfo' ).addEventListener( 'input', ( e ) => {
+	if ( e.target.id !== 'boardFiltro' ) return;
+	const q = e.target.value.trim().toLowerCase();
+	let hay = 0;
+	document.querySelectorAll( '#boardCuerpo tr' ).forEach( ( tr ) => { const ok = tr.textContent.toLowerCase().includes( q ); tr.hidden = ! ok; if ( ok ) hay++; } );
+	$( 'boardVacio' ).hidden = hay > 0;
+} );
 document.querySelectorAll( '#datos .cara' ).forEach( ( boton ) => boton.onclick = () => {
 	document.querySelectorAll( '#datos .cara' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', b === boton ) );
 	const info = $( 'datosInfo' );
