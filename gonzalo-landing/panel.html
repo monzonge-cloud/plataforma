@@ -492,6 +492,10 @@ $( 'provBuscar' ).oninput = ( e ) => {
 
 let leerTotal = () => null;
 let sumar = () => {};
+let registrar = () => {};
+let registrarBusqueda = () => {};
+// apartados que no tienen consultas: se cuenta cada vez que se abren
+const porApertura = [ 'boardview', 'proveedores' ];
 
 // El contador suma con "Ver información" (herramientas gratis) y con las consultas dentro de las PRO
 document.addEventListener( 'click', ( e ) => {
@@ -534,11 +538,15 @@ function mostrar() {
 	$( 'novedades' ).hidden = actual[ 0 ] !== 'novedades';
 	$( 'plan' ).hidden = actual[ 0 ] !== 'planes';
 	prepararConsulta( esGratis ? actual : null );
+	if ( porApertura.includes( actual[ 0 ] ) ) registrar( actual[ 0 ] );
 }
 
 import( './contador.js' ).then( ( m ) => {
 	leerTotal = m.leerTotal;
 	sumar = m.sumar;
+	registrar = m.registrar;
+	registrarBusqueda = m.registrarBusqueda;
+	if ( porApertura.includes( location.hash.slice( 1 ) ) ) registrar( location.hash.slice( 1 ) );
 	pintarCuentas();
 } );
 addEventListener( 'consulta', pintarCuentas );
@@ -656,12 +664,13 @@ subdatos[ 'Board ID' ] = `<h2>Board ID por modelo</h2>
 	<p class="nota" id="boardVacio" hidden>No hay coincidencias.</p>
 	<p class="nota">Base inicial armada de memoria: confirmá cada dato antes de usarlo en un trabajo.</p>`;
 $( 'datosInfo' ).addEventListener( 'input', ( e ) => {
-	if ( e.target.id === 'nandBuscar' ) { nandBuscar( e.target.value ); return; }
+	if ( e.target.id === 'nandBuscar' ) { nandBuscar( e.target.value ); registrarBusqueda( 'nand', e.target.value.trim().toLowerCase() ); return; }
 	if ( e.target.id !== 'boardFiltro' ) return;
 	const q = e.target.value.trim().toLowerCase();
 	let hay = 0;
 	document.querySelectorAll( '#boardCuerpo tr' ).forEach( ( tr ) => { const ok = tr.textContent.toLowerCase().includes( q ); tr.hidden = ! ok; if ( ok ) hay++; } );
 	$( 'boardVacio' ).hidden = hay > 0;
+	registrarBusqueda( 'boardid', q );
 } );
 
 // Nomenclatura NAND: información general. Los códigos específicos se suman cuando estén confirmados.
