@@ -179,6 +179,24 @@ body.portada main{padding-bottom:40px}
 :root[data-tema="claro"] .union .letras{display:block}
 .marca .ifix{height:34px;width:auto;color:var(--tx)}
 .ausp small{color:var(--mut);font-size:15px}
+.provBtn{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.provBtn:hover,.provBtn.on{border-color:var(--blue)}
+.provBtn .i{width:18px;height:18px}
+@media(max-width:600px){.provBtn{padding:7px 8px}.provBtn span{display:none}}
+@media(max-width:420px){.top{padding:0 10px}.top>div{gap:6px!important}.top .ver{margin-right:0}.top .salir{padding:7px 10px}.logo{letter-spacing:.08em;gap:7px}.top .logo small{display:none}.logo svg{width:30px;height:30px}}
+.pais{display:inline-block;padding:4px 12px;border:1px solid var(--green);border-radius:999px;color:var(--green);font:700 12px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.provs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}
+.prov{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow-wrap:anywhere}
+.prov[hidden]{display:none}
+.prov .marca{display:flex;align-items:center;justify-content:center;height:72px;border-radius:12px;padding:12px;margin-bottom:10px}
+.prov .marca img{max-width:100%;height:44px;object-fit:contain}
+.prov h3{font-size:18px;margin-bottom:8px}
+.prov .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.prov .tags span{padding:2px 9px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mut)}
+.prov dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0;font-size:15px}
+.prov dt{color:var(--mut)}
+.prov dd{margin:0}
+.prov dd a{text-decoration:underline}
 </style>
 <link rel="stylesheet" href="movimiento.css">
 </head>
@@ -189,7 +207,7 @@ body.portada main{padding-bottom:40px}
       <g transform="translate(9 0) skewX(-10)" stroke="url(#gm)" stroke-width="8"><path d="M27 19H10v28h16V33h-8M36 51V19l10 15 10-15v32"/></g></svg>
     <div>Gonzalo Monzon<small>Diagnóstico en iPhone</small></div>
   </a>
-  <div style="display:flex;gap:10px;align-items:center"><a class="ver" id="ver" href="#novedades"></a><button class="btema" id="tema"></button><a class="salir" href="index.html">Salir</a></div>
+  <div style="display:flex;gap:10px;align-items:center"><a class="ver" id="ver" href="#novedades"></a><a class="provBtn" id="provBtn" href="#proveedores" title="Proveedores en Argentina" aria-label="Proveedores en Argentina"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M5 12v8h14v-8M10 20v-5h4v5"/></svg><span>Proveedores</span></a><button class="btema" id="tema"></button><a class="salir" href="index.html">Salir</a></div>
 </header>
 
 <div class="cuerpo">
@@ -234,6 +252,7 @@ body.portada main{padding-bottom:40px}
         </div>
         <div class="card guia reporte" id="reporte" hidden></div>
         <div class="card guia" id="novedades" hidden></div>
+        <div id="proveedores" hidden></div>
         <div id="datos" hidden>
           <div class="caras">
             <button class="cara" data-sub="Board ID" aria-pressed="false">Board ID</button>
@@ -295,7 +314,7 @@ const menus = [
 // Los cambios de diseño (iconos, colores, textos de la interfaz) NO llevan versión, salvo que se pida en un caso puntual.
 // Numeración: 0.MENOR.PARCHE. Sube el MENOR con un apartado técnico nuevo; sube el PARCHE al cargar o corregir contenido técnico. Sigue en 0.x mientras la plataforma esté en BETA.
 // Los apartados nuevos que todavía están en prueba se marcan con la etiqueta BETA agregándolos a "beta".
-const beta = [ 'datos', 'novedades' ];
+const beta = [ 'datos', 'novedades', 'proveedores' ];
 const etiquetaBeta = '<span class="beta">BETA</span>';
 const versiones = [
 	[ '0.1.0', '15/12/2026', 'Biblioteca técnica', [
@@ -320,6 +339,59 @@ $( 'ver' ).title = 'La plataforma está en BETA: todavía está en desarrollo. V
 $( 'novedades' ).innerHTML = `<p class="nota" style="margin-top:0">La plataforma está en <b>BETA</b>: todavía está en desarrollo, así que puede haber cambios y errores. Si encontrás uno, avisanos desde <a href="#reportar" style="text-decoration:underline;font-weight:600">Reportar un error</a>.</p>`
 	+ versiones.map( ( [ numero, fecha, titulo, items ] ) => `<div class="version"><h3>v${ numero } · ${ titulo }</h3><time>${ fecha }</time><ul>${ items.map( ( t ) => `<li>${ t }</li>` ).join( '' ) }</ul></div>` ).join( '' );
 
+// Proveedores (solo Argentina). Se entra desde el botón de la barra superior, no desde el menú de herramientas.
+// Cargar solo datos públicos confirmados en el sitio del proveedor y anotar la fecha en "revisado". Los campos vacíos no se muestran.
+const vistaProveedores = [ 'proveedores', 'Proveedores en Argentina', 'Repuestos, insumos y herramientas para técnicos.' ];
+const proveedores = [
+	{
+		nombre: 'Union Tools',
+		logo: '<span class="union"><img src="logo-uniontools.webp" alt="Union Tools"><img class="letras" src="logo-uniontools.webp" alt=""></span>',
+		rubros: [ 'Herramientas', 'Repuestos', 'Insumos' ],
+		direccion: 'José Manuel Estrada 136, 1.º piso, Of. D (CP 5000)',
+		ciudad: 'Córdoba',
+		telefono: '351 858-3860',
+		whatsapp: '5493518583860',
+		email: 'info@uniontools.com.ar',
+		web: 'https://www.uniontools.com.ar/',
+		instagram: 'uniontoolsarg',
+		horario: 'Lunes a viernes de 10 a 18. Sábados de 10 a 14.',
+		envios: 'A todo el país',
+		revisado: '15/12/2026',
+	},
+];
+const enlaceExterno = ( url, texto ) => `<a href="${ url }" target="_blank" rel="noopener">${ texto }</a>`;
+const fichaProveedor = ( p ) => {
+	const datos = [
+		[ 'Dirección', p.direccion && enlaceExterno( 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent( p.direccion + ', ' + p.ciudad + ', Argentina' ), p.direccion ) ],
+		[ 'Ciudad', p.ciudad ],
+		[ 'Teléfono', p.telefono && `<a href="tel:${ p.telefono.replace( /\D/g, '' ) }">${ p.telefono }</a>` ],
+		[ 'WhatsApp', p.whatsapp && enlaceExterno( 'https://wa.me/' + p.whatsapp, 'Enviar mensaje' ) ],
+		[ 'Email', p.email && `<a href="mailto:${ p.email }">${ p.email }</a>` ],
+		[ 'Web', p.web && enlaceExterno( p.web, p.web.replace( /^https?:\/\/(www\.)?|\/$/g, '' ) ) ],
+		[ 'Instagram', p.instagram && enlaceExterno( `https://www.instagram.com/${ p.instagram }/`, '@' + p.instagram ) ],
+		[ 'Horario', p.horario ],
+		[ 'Envíos', p.envios ],
+	].filter( ( [ , v ] ) => v );
+	return `<article class="prov"><div class="marca">${ p.logo || '' }</div><h3>${ p.nombre }</h3><div class="tags">${ p.rubros.map( ( r ) => `<span>${ r }</span>` ).join( '' ) }</div><dl>${ datos.map( ( [ k, v ] ) => `<dt>${ k }</dt><dd>${ v }</dd>` ).join( '' ) }</dl><p class="sub" style="margin-top:12px;font-size:13px">Datos revisados el ${ p.revisado }</p></article>`;
+};
+$( 'proveedores' ).innerHTML = `<p style="margin-top:14px"><span class="pais">Solo Argentina</span></p>
+	<label class="campo" style="margin-top:16px;max-width:420px">Buscar por nombre, rubro o ciudad<input id="provBuscar" type="search" placeholder="Ej.: repuestos o Córdoba" autocomplete="off"></label>
+	<div class="provs">${ proveedores.map( fichaProveedor ).join( '' ) }</div>
+	<p class="sub" id="provVacio" style="margin-top:16px" hidden>No hay proveedores que coincidan.</p>
+	<p class="sub" style="margin-top:20px">Precios, horarios y condiciones de envío pueden cambiar: confirmalos con cada proveedor. ¿Tenés un negocio para sumar o viste un dato mal? <a href="#reportar" style="text-decoration:underline">Avisanos</a>.</p>`;
+const sinAcentos = ( t ) => t.normalize( 'NFD' ).replace( /[̀-ͯ]/g, '' ).toLowerCase();
+$( 'provBuscar' ).oninput = ( e ) => {
+	const q = sinAcentos( e.target.value.trim() );
+	let hay = 0;
+	document.querySelectorAll( '.prov' ).forEach( ( ficha, i ) => {
+		const p = proveedores[ i ];
+		const ok = sinAcentos( [ p.nombre, p.ciudad, ...p.rubros ].join( ' ' ) ).includes( q );
+		ficha.hidden = ! ok;
+		if ( ok ) hay++;
+	} );
+	$( 'provVacio' ).hidden = hay > 0;
+};
+
 let leerTotal = () => null;
 let sumar = () => {};
 
@@ -341,7 +413,9 @@ function pintarCuentas() {
 function mostrar() {
 	pintarCuentas();
 	const id = location.hash.slice( 1 ) || 'inicio';
-	const actual = [ ...menus, ...accesos ].find( ( m ) => m[ 0 ] === id ) || menus[ 0 ];
+	const actual = [ ...menus, ...accesos, vistaProveedores ].find( ( m ) => m[ 0 ] === id ) || menus[ 0 ];
+	$( 'proveedores' ).hidden = actual[ 0 ] !== 'proveedores';
+	$( 'provBtn' ).classList.toggle( 'on', actual[ 0 ] === 'proveedores' );
 	const esInicio = actual[ 0 ] === 'inicio';
 	document.body.classList.toggle( 'portada', esInicio ); // en el inicio no hay barra lateral
 	$( 'inicio' ).hidden = ! esInicio;
@@ -357,7 +431,7 @@ function mostrar() {
 	const esGratis = accesos.some( ( a ) => a[ 0 ] === actual[ 0 ] ) && ! pro.includes( actual[ 0 ] ) && actual[ 0 ] !== 'datos';
 	$( 'datos' ).hidden = actual[ 0 ] !== 'datos';
 	if ( actual[ 0 ] !== 'datos' ) { $( 'datosInfo' ).hidden = true; document.querySelectorAll( '#datos .cara' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', false ) ); }
-	$( 'oVacio' ).hidden = conGuia || actual[ 0 ] === 'datos' || actual[ 0 ] === 'panic' || actual[ 0 ] === 'planes' || actual[ 0 ] === 'reportar' || actual[ 0 ] === 'novedades' || esGratis;
+	$( 'oVacio' ).hidden = conGuia || actual[ 0 ] === 'datos' || actual[ 0 ] === 'panic' || actual[ 0 ] === 'planes' || actual[ 0 ] === 'reportar' || actual[ 0 ] === 'novedades' || actual[ 0 ] === 'proveedores' || esGratis;
 	$( 'reporte' ).hidden = actual[ 0 ] !== 'reportar';
 	$( 'novedades' ).hidden = actual[ 0 ] !== 'novedades';
 	$( 'plan' ).hidden = actual[ 0 ] !== 'planes';
