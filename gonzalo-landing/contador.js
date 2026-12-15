@@ -23,26 +23,12 @@ async function pedir( metodo ) {
 
 }
 
-// Uso por usuario (lo ve solo el administrador en reportes.html). El código es al azar y queda en este dispositivo.
-function codigo() {
-
-	try {
-
-		let c = localStorage.getItem( 'usuario' );
-		if ( ! c ) localStorage.setItem( 'usuario', c = Array.from( crypto.getRandomValues( new Uint8Array( 16 ) ), ( b ) => b.toString( 16 ).padStart( 2, '0' ) ).join( '' ) );
-		return c;
-
-	} catch { return null; } // sin almacenamiento no se cuenta
-
-}
-
+// Total de usos por herramienta (lo ve solo el administrador en reportes.html). No identifica al usuario.
 export function registrar( herramienta ) {
 
-	const usuario = codigo();
-	if ( usuario ) fetch( '/api/uso', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( { usuario, herramienta } ) } ).catch( () => {} );
+	fetch( '/api/uso', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( { herramienta } ) } ).catch( () => {} );
 
 }
-
 // Para buscadores que no suman al contador general: cuenta cuando se termina de escribir (desde 2 letras).
 export function registrarBusqueda( herramienta, busqueda ) {
 

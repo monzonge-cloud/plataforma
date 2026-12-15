@@ -1,13 +1,10 @@
-// Uso de cada herramienta por usuario. Todavía no hay cuentas: cada dispositivo se identifica con un código al azar
-// (sin nombre, email ni IP guardada). POST suma un uso; GET los devuelve, solo con la clave privada de reportes.
-
+// Contador total de usos de cada herramienta (sin identificar usuarios).
+// POST suma un uso; GET devuelve los totales, solo con la clave privada de reportes.
 const { createHash, timingSafeEqual } = require( 'crypto' );
 
 // para sumar una herramienta nueva: agregarla acá y en la lista de nombres de reportes.html
 const HERRAMIENTAS = [ 'poweron', 'dfu', 'swap', 'cronicas', 'boardid', 'nand', 'panic', 'asistente', 'boardview', 'proveedores' ];
-const CODIGO = /^[0-9a-f]{32}$/;
-const USUARIOS = 'uso:usuarios'; // ordenados por última actividad
-const MAXIMO = 2000; // dispositivos que se guardan como mucho
+const TOTALES = 'uso:total';
 const POR_HORA = 300; // usos por conexión y por hora
 
 const huella = ( t ) => createHash( 'sha256' ).update( String( t ) ).digest();
@@ -46,16 +43,11 @@ module.exports = async ( req, res ) => {
 			const origen = req.headers.origin;
 			if ( ! origen || new URL( origen ).host !== req.headers.host ) return res.status( 403 ).json( { error: 'origen' } );
 
-			const { usuario, herramienta } = req.body ?? {};
-			if ( ! CODIGO.test( usuario ) || ! HERRAMIENTAS.includes( herramienta ) ) return res.status( 400 ).json( { error: 'datos' } );
+			const { herramienta } = req.body ?? {};
+			if ( ! HERRAMIENTAS.includes( herramienta ) ) return res.status( 400 ).json( { error: 'datos' } );
 			if ( await excedido( `uso:de:${ quien }`, POR_HORA, 3600 ) ) return res.status( 429 ).json( { error: 'limite' } );
 
-			const conocido = await redis( 'ZSCORE', USUARIOS, usuario ) !== null;
-			if ( ! conocido && await redis( 'ZCARD', USUARIOS ) >= MAXIMO ) return res.status( 429 ).json( { error: 'limite' } );
-
-			await redis( 'HINCRBY', `uso:${ usuario }`, herramienta, 1 );
-			await redis( 'HSETNX', `uso:${ usuario }`, 'desde', new Date().toISOString() );
-			await redis( 'ZADD', USUARIOS, Date.now(), usuario );
+			await redis( 'HINCRBY', TOTALES, herramienta, 1 );
 			return res.status( 200 ).json( { ok: true } );
 
 		}
@@ -69,24 +61,10 @@ module.exports = async ( req, res ) => {
 
 		}
 
-		// los 100 con actividad más reciente, cada uno con sus contadores
-		const lista = await redis( 'ZRANGE', USUARIOS, 0, 99, 'REV', 'WITHSCORES' );
-		const usuarios = [];
-		for ( let i = 0; i < lista.length; i += 2 ) usuarios.push( { usuario: lista[ i ], ultimo: Number( lista[ i + 1 ] ) } );
-
-		await Promise.all( usuarios.map( async ( u ) => {
-
-			const campos = await redis( 'HGETALL', `uso:${ u.usuario }` );
-			u.usos = {};
-			for ( let i = 0; i < campos.length; i += 2 ) {
-				if ( campos[ i ] === 'desde' ) u.desde = campos[ i + 1 ];
-				else u.usos[ campos[ i ] ] = Number( campos[ i + 1 ] );
-			}
-
-		} ) );
-
-		return res.status( 200 ).json( { usuarios, total: await redis( 'ZCARD', USUARIOS ) } );
-
+		const campos = await redis( 'HGETALL', TOTALES );
+		const usos = Object.fromEntries( HERRAMIENTAS.map( ( h ) => [ h, 0 ] ) );
+		for ( let i = 0; i < campos.length; i += 2 ) usos[ campos[ i ] ] = Number( campos[ i + 1 ] );
+		return res.status( 200 ).json( { usos } );
 	} catch ( e ) {
 
 		console.error( e.message );
