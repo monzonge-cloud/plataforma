@@ -190,10 +190,12 @@ body.portada main{padding-bottom:40px}
 .prov{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow-wrap:anywhere}
 .prov[hidden]{display:none}
 .prov .marca{display:flex;align-items:center;justify-content:center;height:72px;border-radius:12px;padding:12px;margin-bottom:10px}
-.prov .marca img{max-width:100%;height:44px;object-fit:contain}
-.prov .marca img.cuadrado{height:72px;border-radius:10px}
-.prov .marca:has(img.claro){background:#fff}
-.prov .marca:has(img.oscuro){background:#14181f}
+.prov .marca img{max-width:100%;height:48px;object-fit:contain}
+.prov .marca img.alto{height:64px}
+/* Cada logo tiene su versiÃ³n para tema oscuro (por defecto) y claro. */
+.prov .marca img.t-claro,:root[data-tema="claro"] .prov .marca img.t-oscuro{display:none}
+:root[data-tema="claro"] .prov .marca img.t-claro{display:block}
+:root[data-tema="claro"] .prov .marca img.monocromo{filter:brightness(0)}
 .prov h3{font-size:18px;margin-bottom:8px}
 .prov .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .prov .tags span{padding:2px 9px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mut)}
@@ -364,7 +366,7 @@ const proveedores = [
 	},
 	{
 		nombre: 'Cokocell',
-		logo: '<img class="cuadrado" src="logo-cokocell.png" alt="Cokocell">',
+		logo: '<img class="alto" src="logo-cokocell.png" alt="Cokocell">',
 		rubros: [ 'Repuestos', 'Accesorios', 'iPhone, iPad, MacBook y Apple Watch' ],
 		direccion: 'José A. Cabrera 3568, 3.º piso',
 		ciudad: 'Buenos Aires (CABA)',
@@ -374,7 +376,7 @@ const proveedores = [
 	},
 	{
 		nombre: 'C-Parts',
-		logo: '<img class="cuadrado" src="logo-cparts.png" alt="C-Parts">',
+		logo: '<img class="t-oscuro alto" src="logo-cparts-oscuro.png" alt="C-Parts"><img class="t-claro alto" src="logo-cparts-claro.png" alt="C-Parts">',
 		rubros: [ 'Repuestos', 'Circuitos integrados', 'Venta minorista y mayorista' ],
 		direccion: 'Aizpurúa 2781',
 		ciudad: 'Buenos Aires (CABA)',
@@ -387,7 +389,7 @@ const proveedores = [
 	},
 	{
 		nombre: 'iParts',
-		logo: '<img class="cuadrado oscuro" src="https://www.ipartsarg.com/storage/logos/KyWbHrvrt2wKKF8LlexG9xBTa2aLYhDACBEQKISx.png" alt="iParts">',
+		logo: '<img class="t-oscuro alto" src="logo-iparts-oscuro.png" alt="iParts"><img class="t-claro alto" src="logo-iparts-claro.png" alt="iParts">',
 		rubros: [ 'Repuestos', 'Herramientas', 'Insumos', 'Capacitación' ],
 		direccion: 'Sarmiento 983, piso 13',
 		ciudad: 'Microcentro, Buenos Aires (CABA)',
@@ -400,8 +402,7 @@ const proveedores = [
 	},
 	{
 		nombre: 'G-Tecnología',
-		// El logo se enlaza desde su tienda (fondo blanco).
-		logo: '<img class="cuadrado" src="https://d22fxaf9t8d39k.cloudfront.net/a6b2fc0c63b8ae66f99b2829b80a9c8cb1b428aafb66fae1fde31dd693e0e85c110439.jpeg" alt="G-Tecnología">',
+		logo: '<img class="t-oscuro alto" src="logo-gtecnologia-oscuro.png" alt="G-Tecnología"><img class="t-claro alto" src="logo-gtecnologia-claro.png" alt="G-Tecnología">',
 		rubros: [ 'Herramientas', 'Repuestos', 'Insumos', 'Máquinas' ],
 		direccion: 'Lavalle 1625, piso 7, of. 701',
 		ciudad: 'Buenos Aires (CABA)',
@@ -414,7 +415,7 @@ const proveedores = [
 	},
 	{
 		nombre: 'Vanacell',
-		logo: '<img class="cuadrado" src="https://d22fxaf9t8d39k.cloudfront.net/31986921976e770262bf549ac8029a843c685dacd3abc03817a7dd5b5320a6d3297808.gif" alt="Vanacell">',
+		logo: '<img class="t-oscuro alto" src="logo-vanacell-oscuro.png" alt="Vanacell"><img class="t-claro alto" src="logo-vanacell-claro.png" alt="Vanacell">',
 		rubros: [ 'Herramientas', 'Insumos' ],
 		direccion: 'Larrea 747',
 		ciudad: 'Buenos Aires (CABA)',
@@ -427,7 +428,7 @@ const proveedores = [
 	},
 	{
 		nombre: 'BH Tech',
-		logo: '<img class="claro" src="https://bhtech.com.ar/wp-content/uploads/2026/04/5.-BH-Tech-Imagotipo-e1785206672461-768x156.png" alt="BH Tech">',
+		logo: '<img class="t-oscuro" src="logo-bhtech-oscuro.png" alt="BH Tech"><img class="t-claro" src="logo-bhtech-claro.png" alt="BH Tech">',
 		rubros: [ 'Repuestos', 'Herramientas', 'Accesorios' ],
 		ciudad: 'Belgrano, Buenos Aires (CABA)',
 		telefono: '11 7152-6628',
@@ -440,7 +441,7 @@ const proveedores = [
 	},
 	{
 		nombre: 'ATID',
-		logo: '<img class="oscuro" src="https://www.atidtecnologia.ar/wp-content/uploads/2024/04/logo-atid.svg" alt="ATID">',
+		logo: '<img class="monocromo" src="logo-atid.svg" alt="ATID">',
 		rubros: [ 'Repuestos', 'Accesorios', 'Programadoras', 'Venta mayorista' ],
 		ciudad: 'Colegiales, Buenos Aires (CABA)',
 		telefono: '11 3489-2743',
