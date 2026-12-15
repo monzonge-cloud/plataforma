@@ -264,7 +264,7 @@ const accesos = [
 	[ 'asistente', 'Asistente de reparación', 'Guía paso a paso según el modelo.', 'M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2M19 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z', '#0866d6' ],
 	[ 'boardview', 'BoardView', 'Esquema y vista de placa.', 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', '#1d3a5f' ],
 	[ 'cronicas', 'Fallas en serie / crónicas', 'Fallas habituales de enfrentar organizadas por modelo.', 'M12 3l10 18H2zM12 10v5M12 18v.5', '#b4286e' ],
-	[ 'datos', 'Biblioteca técnica', 'Board ID, compatibilidad de circuitos y nomenclatura NAND.', 'M4 5c0-1.1 3.6-2 8-2s8 .9 8 2-3.6 2-8 2-8-.9-8-2zM4 5v14c0 1.1 3.6 2 8 2s8-.9 8-2V5M4 12c0 1.1 3.6 2 8 2s8-.9 8-2', '#0a7c8c' ],
+	[ 'datos', 'Biblioteca técnica', 'Board ID, compatibilidad de circuitos y nomenclatura NAND.', 'M12 6C10 4.5 7 4 3 4v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14', '#0a7c8c' ],
 ];
 // Las herramientas PRO van siempre al final, en los recuadros y en el menú
 accesos.sort( ( a, b ) => pro.includes( a[ 0 ] ) - pro.includes( b[ 0 ] ) );
@@ -284,6 +284,9 @@ const menus = [
 const beta = [ 'datos', 'novedades' ];
 const etiquetaBeta = '<span class="beta">BETA</span>';
 const versiones = [
+	[ '0.1.1', '15/12/2026', 'Ajustes en la Biblioteca técnica', [
+		'Nuevo icono de libro abierto para la Biblioteca técnica.',
+	] ],
 	[ '0.1.0', '15/12/2026', 'Biblioteca técnica', [
 		'Nuevo apartado Biblioteca técnica, con tres submenús: Board ID, Compatibilidad de circuitos y Nomenclatura NAND.',
 		'Board ID: tabla de 36 modelos (del iPhone 6s al iPhone 16 Pro Max) con buscador por modelo o board ID.',
