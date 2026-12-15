@@ -196,6 +196,7 @@ body.portada main{padding-bottom:40px}
 .prov .marca img.t-claro,:root[data-tema="claro"] .prov .marca img.t-oscuro{display:none}
 :root[data-tema="claro"] .prov .marca img.t-claro{display:block}
 :root[data-tema="claro"] .prov .marca img.monocromo{filter:brightness(0)}
+:root[data-tema="claro"] .prov .marca img.invertir-claro{filter:invert(1)}
 .prov h3{font-size:18px;margin-bottom:8px}
 .prov .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .prov .tags span{padding:2px 9px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mut)}
@@ -415,7 +416,7 @@ const proveedores = [
 	},
 	{
 		nombre: 'Vanacell',
-		logo: '<img class="t-oscuro alto" src="logo-vanacell-oscuro.png" alt="Vanacell"><img class="t-claro alto" src="logo-vanacell-claro.png" alt="Vanacell">',
+		logo: '<img class="alto invertir-claro" src="logo-vanacell.gif" alt="Vanacell">',
 		rubros: [ 'Herramientas', 'Insumos' ],
 		direccion: 'Larrea 747',
 		ciudad: 'Buenos Aires (CABA)',
