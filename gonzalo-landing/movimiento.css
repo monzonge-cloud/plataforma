@@ -1,15 +1,15 @@
 /* El mismo "levantarse" de los recuadros del inicio, para botones y recuadros.
    Solo con mouse: en pantallas táctiles el efecto quedaría trabado. */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-.btn,.btema,.arriba,.salir,.plegar,.item,.cara,#caraVer,.accion,.opcion,.ausp a,.stats .card,details,.resultado{transition:.2s}
-.btn:hover,.btema:hover,.arriba.on:hover,.salir:hover,.plegar:hover,.item:hover,.item.color.on:hover,.cara:hover,#caraVer:hover,.accion:hover,.opcion:hover,.ausp a:hover,.stats .card:hover,details:hover,.resultado:hover{translate:0 -4px;border-color:transparent;box-shadow:-9px 11px 22px -4px #0a78ffaa,9px 11px 22px -4px #12b886aa}
+.btn,.btema,.arriba,.salir,.provBtn,.plegar,.item,.cara,#caraVer,.accion,.opcion,.ausp a,.stats .card,details,.resultado{transition:.2s}
+.btn:hover,.btema:hover,.arriba.on:hover,.salir:hover,.provBtn:hover,.plegar:hover,.item:hover,.item.color.on:hover,.cara:hover,#caraVer:hover,.accion:hover,.opcion:hover,.ausp a:hover,.stats .card:hover,details:hover,.resultado:hover{translate:0 -4px;border-color:transparent;box-shadow:-9px 11px 22px -4px #0a78ffaa,9px 11px 22px -4px #12b886aa}
 /* los recuadros del inicio usan la misma sombra */
 .acceso:hover{box-shadow:-9px 11px 22px -4px #0a78ffaa,9px 11px 22px -4px #12b886aa}
 }
 
 /* El boton de la herramienta abierta: el resplandor sube y baja despacio */
 @media (prefers-reduced-motion:no-preference){
-.item.color.on{animation:respirar 2.4s ease-in-out infinite}
+.item.color.on,.provBtn.on{animation:respirar 2.4s ease-in-out infinite}
 }
 @keyframes respirar{
 0%,100%{box-shadow:-4px 5px 10px -5px #0a78ff77,4px 5px 10px -5px #12b88677}
