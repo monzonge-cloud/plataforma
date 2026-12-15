@@ -30,6 +30,11 @@ aside{display:flex;flex-direction:column}
 #lateral .item{flex-shrink:0}
 #lateral .item[href="#novedades"]{margin-top:auto}
 #lateral .item[href="#reportar"]{margin-top:0}
+.beta{display:inline-block;margin-left:7px;padding:1px 6px;border:1px solid currentColor;border-radius:5px;font:700 9px Montserrat,sans-serif;font-style:normal;letter-spacing:.08em;line-height:1.4;vertical-align:3px;opacity:.85;text-transform:uppercase}
+.item .beta{margin-left:2px;vertical-align:1px}
+.ver{margin-right:4px;font:600 12px Montserrat,sans-serif;color:var(--mut);white-space:nowrap}
+.ver .beta{margin-left:5px;vertical-align:1px}
+@media(max-width:420px){.ver .vn{display:none}}
 .version{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .version:first-of-type{margin-top:6px;padding-top:0;border-top:0}
 .version h3{margin:0 0 6px;font:700 16px Montserrat,sans-serif}
@@ -174,7 +179,7 @@ body.portada main{padding-bottom:40px}
       <g transform="translate(9 0) skewX(-10)" stroke="url(#gm)" stroke-width="8"><path d="M27 19H10v28h16V33h-8M36 51V19l10 15 10-15v32"/></g></svg>
     <div>Gonzalo Monzon<small>Diagnóstico en iPhone</small></div>
   </a>
-  <div style="display:flex;gap:10px;align-items:center"><button class="btema" id="tema"></button><a class="salir" href="index.html">Salir</a></div>
+  <div style="display:flex;gap:10px;align-items:center"><a class="ver" id="ver" href="#novedades"></a><button class="btema" id="tema"></button><a class="salir" href="index.html">Salir</a></div>
 </header>
 
 <div class="cuerpo">
@@ -273,9 +278,13 @@ const menus = [
 	[ 'reportar', 'Reportar un error', 'Contanos qué falló o qué modelo necesitás.', 'M4 5h16v11H9l-5 4zM12 8v3M12 13.5v.5' ],
 ];
 
-// Notas de versión: la más nueva primero. Cada vez que se sube contenido nuevo o se actualiza algo, se suma acá una entrada: [ fecha, título, [ novedades ] ].
+// Notas de versión: la más nueva primero. Cada vez que se sube contenido nuevo o se actualiza algo, se suma acá una entrada: [ versión, fecha, título, [ novedades ] ].
+// Numeración: 0.MENOR.PARCHE. Sube el MENOR con un apartado nuevo o una función nueva; sube el PARCHE al cargar o corregir contenido. Sigue en 0.x mientras la plataforma esté en BETA.
+// Los apartados nuevos que todavía están en prueba se marcan con la etiqueta BETA agregándolos a "beta".
+const beta = [ 'datos', 'novedades' ];
+const etiquetaBeta = '<span class="beta">BETA</span>';
 const versiones = [
-	[ '15/12/2026', 'Biblioteca técnica', [
+	[ '0.1.0', '15/12/2026', 'Biblioteca técnica', [
 		'Nuevo apartado Biblioteca técnica, con tres submenús: Board ID, Compatibilidad de circuitos y Nomenclatura NAND.',
 		'Board ID: tabla de 36 modelos (del iPhone 6s al iPhone 16 Pro Max) con buscador por modelo o board ID.',
 		'Nomenclatura NAND: información general (fabricantes, interfaz y emparejamiento) y buscador de memorias por código, con 13 memorias cargadas.',
@@ -287,12 +296,15 @@ const versiones = [
 // coronita de las herramientas del plan PRO (mismo dibujo que "Pasar a PRO")
 const corona = '<svg class="i corona" viewBox="0 0 24 24" role="img" aria-label="Plan PRO"><path d="M3 8l4 3 5-7 5 7 4-3-2 11H5z"/></svg>';
 
-const enlace = ( [ id, nombre, , d, color, tinta ] ) => `<a class="item${ color ? ' color' : '' }${ id === 'planes' || id === 'reportar' ? ' aparte' : '' }" href="#${ id }" title="${ nombre }"${ color ? ` style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }"` : '' }>${ icono( d ) }<span>${ nombre }</span>${ pro.includes( id ) ? corona : '' }</a>`;
+const enlace = ( [ id, nombre, , d, color, tinta ] ) => `<a class="item${ color ? ' color' : '' }${ id === 'planes' || id === 'reportar' ? ' aparte' : '' }" href="#${ id }" title="${ nombre }"${ color ? ` style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }"` : '' }>${ icono( d ) }<span>${ nombre }</span>${ beta.includes( id ) ? etiquetaBeta : '' }${ pro.includes( id ) ? corona : '' }</a>`;
 $( 'lateral' ).innerHTML = $( 'hojaMenu' ).innerHTML = menus.map( enlace ).join( '' );
-$( 'accesos' ).innerHTML = accesos.map( ( [ id, nombre, texto, d, color, tinta ] ) => `<a class="acceso" href="#${ id }" style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }">${ icono( d ) }<b>${ nombre }</b><small>${ texto }</small><em>Ingresar${ pro.includes( id ) ? ' <mark>PRO</mark>' : '' }</em></a>` ).join( '' );
+$( 'accesos' ).innerHTML = accesos.map( ( [ id, nombre, texto, d, color, tinta ] ) => `<a class="acceso" href="#${ id }" style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }">${ icono( d ) }<b>${ nombre }${ beta.includes( id ) ? etiquetaBeta : '' }</b><small>${ texto }</small><em>Ingresar${ pro.includes( id ) ? ' <mark>PRO</mark>' : '' }</em></a>` ).join( '' );
 $( 'abajo' ).innerHTML = `<a href="#inicio">${ icono( menus[ 0 ][ 3 ] ) }Inicio</a><button id="mas">${ icono( 'M4 6h16M4 12h16M4 18h16' ) }Herramientas</button>`;
 
-$( 'novedades' ).innerHTML = versiones.map( ( [ fecha, titulo, items ] ) => `<div class="version"><h3>${ titulo }</h3><time>${ fecha }</time><ul>${ items.map( ( t ) => `<li>${ t }</li>` ).join( '' ) }</ul></div>` ).join( '' );
+$( 'ver' ).innerHTML = `<span class="vn">v${ versiones[ 0 ][ 0 ] }</span>${ etiquetaBeta }`;
+$( 'ver' ).title = 'La plataforma está en BETA: todavía está en desarrollo. Ver notas de versión.';
+$( 'novedades' ).innerHTML = `<p class="nota" style="margin-top:0">La plataforma está en <b>BETA</b>: todavía está en desarrollo, así que puede haber cambios y errores. Si encontrás uno, avisanos desde "Reportar un error".</p>`
+	+ versiones.map( ( [ numero, fecha, titulo, items ] ) => `<div class="version"><h3>v${ numero } · ${ titulo }</h3><time>${ fecha }</time><ul>${ items.map( ( t ) => `<li>${ t }</li>` ).join( '' ) }</ul></div>` ).join( '' );
 
 let leerTotal = () => null;
 let sumar = () => {};
@@ -321,6 +333,7 @@ function mostrar() {
 	$( 'inicio' ).hidden = ! esInicio;
 	$( 'otra' ).hidden = esInicio;
 	$( 'oTitulo' ).textContent = actual[ 1 ];
+	if ( beta.includes( actual[ 0 ] ) ) $( 'oTitulo' ).insertAdjacentHTML( 'beforeend', etiquetaBeta );
 	$( 'oTexto' ).textContent = actual[ 2 ];
 	document.querySelectorAll( '.item, .abajo a' ).forEach( ( a ) => a.classList.toggle( 'on', a.getAttribute( 'href' ) === '#' + actual[ 0 ] ) );
 	$( 'hojaMenu' ).classList.remove( 'abierta' );
