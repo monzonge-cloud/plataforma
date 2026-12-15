@@ -85,6 +85,10 @@ h2{font-size:19px;margin:30px 0 14px}
 .tabla th{color:var(--mut);font:600 13px Montserrat,sans-serif}
 .tabla td:nth-child(3){font-family:ui-monospace,Consolas,monospace;font-weight:700}
 .tablaWrap{overflow-x:auto}
+.nandItem{display:flex;flex-direction:column;gap:3px;margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--campo)}
+.nandItem b{font:700 16px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.nandItem span{font-size:14px}
+.nandItem small{font-size:13px;color:var(--mut)}
 .resultado{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--campo);overflow-wrap:anywhere}
 .resultado h3{font-size:15px;margin-bottom:6px;color:var(--green)}
 .resultado p{font-size:15px}
@@ -429,6 +433,7 @@ subdatos[ 'Board ID' ] = `<h2>Board ID por modelo</h2>
 	<p class="nota" id="boardVacio" hidden>No hay coincidencias.</p>
 	<p class="nota">Base inicial armada de memoria: confirmá cada dato antes de usarlo en un trabajo.</p>`;
 $( 'datosInfo' ).addEventListener( 'input', ( e ) => {
+	if ( e.target.id === 'nandBuscar' ) { nandBuscar( e.target.value ); return; }
 	if ( e.target.id !== 'boardFiltro' ) return;
 	const q = e.target.value.trim().toLowerCase();
 	let hay = 0;
@@ -437,8 +442,24 @@ $( 'datosInfo' ).addEventListener( 'input', ( e ) => {
 } );
 
 // Nomenclatura NAND: información general. Los códigos específicos se suman cuando estén confirmados.
+// Memorias NAND para el buscador. Cada una: [ código, capacidad, marca, encapsulado, modelos compatibles ]. Se suman acá a medida que se confirman.
+const nands = [];
+const nandSinFormato = ( t ) => t.toLowerCase().replace( /[\s\-_.\/]/g, '' );
+const nandEscapar = ( t ) => t.replace( /[&<>"]/g, ( c ) => ( { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ c ] ) );
+function nandBuscar( texto ) {
+	const q = nandSinFormato( texto );
+	const caja = $( 'nandResultados' );
+	if ( ! q ) { caja.innerHTML = ''; return; }
+	if ( ! nands.length ) { caja.innerHTML = '<p class="nota">Todavía no hay memorias cargadas para buscar.</p>'; return; }
+	const hallados = nands.filter( ( n ) => nandSinFormato( n[ 0 ] ).includes( q ) );
+	if ( ! hallados.length ) { caja.innerHTML = '<p class="nota">No hay memorias con ese código.</p>'; return; }
+	caja.innerHTML = hallados.slice( 0, 30 ).map( ( n ) => `<div class="nandItem"><b>${ nandEscapar( n[ 0 ] ) }</b><span>${ nandEscapar( n[ 1 ] ) } · ${ nandEscapar( n[ 2 ] ) } · ${ nandEscapar( n[ 3 ] ) }</span><small>${ nandEscapar( n[ 4 ] ) }</small></div>` ).join( '' )
+		+ ( hallados.length > 30 ? `<p class="nota">Se muestran 30 de ${ hallados.length }. Escribí más del código para acotar.</p>` : '' );
+}
 subdatos[ 'Nomenclatura NAND' ] = `<h2>Nomenclatura NAND</h2>
-	<p class="nota" style="margin-top:0">Información general. Los códigos exactos de cada chip todavía no están cargados: se suman a medida que se confirman.</p>
+	<label class="campo" style="margin-top:14px">Buscar memoria por código<input id="nandBuscar" type="search" placeholder="Ej.: THGBX o H23Q" autocomplete="off"></label>
+	<div id="nandResultados" aria-live="polite"></div>
+	<p class="nota">Información general. Los códigos exactos de cada chip se suman a medida que se confirman.</p>
 	<h2>Fabricantes</h2>
 	<p>Las NAND de iPhone las fabrican <b>Kioxia</b> (antes Toshiba), <b>SK Hynix</b>, <b>SanDisk</b> y <b>Samsung</b>. Según el modelo y la capacidad, Apple usó uno u otro.</p>
 	<h2>Interfaz</h2>
