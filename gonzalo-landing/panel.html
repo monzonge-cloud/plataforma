@@ -443,7 +443,24 @@ $( 'datosInfo' ).addEventListener( 'input', ( e ) => {
 
 // Nomenclatura NAND: información general. Los códigos específicos se suman cuando estén confirmados.
 // Memorias NAND para el buscador. Cada una: [ código, capacidad, marca, encapsulado, modelos compatibles ]. Se suman acá a medida que se confirman.
-const nands = [];
+const nandM1 = 'iP5SE/6S/6SP/7/7P/iPad6/6/7/iPadPro 12.9/9.7/iPadPro2 12.9/10.5';
+const nandM2 = 'iP5/5S/6/6P/iPad2/3/4/Air1/2/mini1/2/3/4';
+const nandM3 = 'iPXR-XS Max/iPad2020/Air3/mini5';
+const nands = [
+	[ 'H23QDG8UD1ACS', '16G', 'Hynix', 'BGA70-S3E', nandM1 ],
+	[ 'THGBX5G7D2KLFXG', '16G', 'Toshiba', 'BGA70-S3E', nandM1 ],
+	[ 'THGBH5G7D2KLFXG', '16G', 'Toshiba', 'BGA70-S3E', nandM1 ],
+	[ 'THGBX5G7D2LLFXG', '16G', 'Toshiba', 'BGA70-S3E', nandM1 ],
+	[ 'H230EG8VG2ACS', '32G', 'Hynix', 'BGA70-S3E', nandM1 ],
+	[ 'H2301T80K2MYS', '32G', 'Hynix', 'BGA70-S3E', nandM1 ],
+	[ 'H2JTDG8UD1BMS', '16G', 'Hynix', 'BGA60', nandM2 ],
+	[ 'H2JTDG8UD2MBR', '16G', 'Hynix', 'BGA60', nandM2 ],
+	[ 'SDMFLBCB', '16G', 'SanDisk', 'BGA60', nandM2 ],
+	[ 'THGBX3G7D2KLFXG', '16G', 'Toshiba', 'BGA60', nandM2 ],
+	[ 'H2DTDG8UD1MY', '16G', 'Hynix', 'BGA52', 'iP4/4S/iPad2/3/4' ],
+	[ 'SDSBFBGI1-032G', '32G', 'SanDisk', 'BGA110-S4E', nandM3 ],
+	[ 'H23QEG8I26ADQ-BC', '32G', 'Hynix', 'BGA110-S4E', nandM3 ],
+];
 const nandSinFormato = ( t ) => t.toLowerCase().replace( /[\s\-_.\/]/g, '' );
 const nandEscapar = ( t ) => t.replace( /[&<>"]/g, ( c ) => ( { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ c ] ) );
 function nandBuscar( texto ) {
@@ -459,7 +476,7 @@ function nandBuscar( texto ) {
 subdatos[ 'Nomenclatura NAND' ] = `<h2>Nomenclatura NAND</h2>
 	<label class="campo" style="margin-top:14px">Buscar memoria por código<input id="nandBuscar" type="search" placeholder="Ej.: THGBX o H23Q" autocomplete="off"></label>
 	<div id="nandResultados" aria-live="polite"></div>
-	<p class="nota">Información general. Los códigos exactos de cada chip se suman a medida que se confirman.</p>
+	<p class="nota">Información general. Los códigos del buscador vienen de una lista de referencia y se suman a medida que se confirman: verificá cada código en el chip antes de usarlo en un trabajo.</p>
 	<h2>Fabricantes</h2>
 	<p>Las NAND de iPhone las fabrican <b>Kioxia</b> (antes Toshiba), <b>SK Hynix</b>, <b>SanDisk</b> y <b>Samsung</b>. Según el modelo y la capacidad, Apple usó uno u otro.</p>
 	<h2>Interfaz</h2>
