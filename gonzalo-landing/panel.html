@@ -68,6 +68,7 @@ aside .item.color{gap:10px;padding-inline:10px;font-size:15px}
 .acceso .ic{width:64px;height:64px;border-radius:16px}
 .acceso .ic .i{width:38px;height:38px}
 .acceso[href="#dfu"] .ic .i{width:56px;height:56px}
+.acceso[href="#swap"] .ic .i{width:52px;height:52px}
 body.chico aside .item{padding:6px;justify-content:center}
 body.chico aside .item .ic{width:34px;height:34px}
 body.chico aside .item .ic .i{width:22px;height:22px}
@@ -272,7 +273,7 @@ const accesos = [
 	[ 'poweron', 'Botón Power en placa', 'Localizá la señal del botón de encendido en la placa.', 'M12 3v8M7 6a8 8 0 1 0 10 0', '#087f63' ],
 	[ 'dfu', 'Force DFU', 'Localizá el punto de Force DFU.', 'M9 1h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zM12 11V5M9.8 7.2L12 5l2.2 2.2M12 17v2M10.5 19h3v2h-3zM12 21v2', '#c62f2f' ],
 	[ 'panic', 'Analizador de Panic Full', 'Buscá el código del reporte y mirá qué revisar.', 'M6 3h9l4 4v14H6zM14 3v5h5M9 13l-2 2 2 2M15 13l2 2-2 2', '#f4a012', '#fff' ],
-	[ 'swap', 'Swap cara A y B', 'Trabajo entre las dos caras de la placa.', 'M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4', '#6d43c0' ],
+	[ 'swap', 'Swap cara A y B', 'Trabajo entre las dos caras de la placa.', 'M9 3.5l5 2.5-5 2.5-5-2.5zM4 6v2l5 2.5L14 8V6M9 8.5v2M9 13.5l5 2.5-5 2.5-5-2.5zM4 16v2l5 2.5 5-2.5v-2M9 18.5v2M16 7h2.5A2.5 2.5 0 0 1 21 9.5v4a2.5 2.5 0 0 1-2.5 2.5H16M17.8 14.2L16 16l1.8 1.8', '#6d43c0' ],
 	[ 'asistente', 'Asistente de reparación', 'Guía paso a paso según el modelo.', 'M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2M19 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z', '#0866d6' ],
 	[ 'boardview', 'BoardView', 'Esquema y vista de placa.', 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', '#1d3a5f' ],
 	[ 'cronicas', 'Fallas en serie / crónicas', 'Fallas habituales de enfrentar organizadas por modelo.', 'M9 3h6v3H9zM7 5H5v16h14V5h-2M8 11h8M8 15h6', '#b4286e' ],
