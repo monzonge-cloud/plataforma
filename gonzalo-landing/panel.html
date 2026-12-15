@@ -435,6 +435,20 @@ $( 'datosInfo' ).addEventListener( 'input', ( e ) => {
 	document.querySelectorAll( '#boardCuerpo tr' ).forEach( ( tr ) => { const ok = tr.textContent.toLowerCase().includes( q ); tr.hidden = ! ok; if ( ok ) hay++; } );
 	$( 'boardVacio' ).hidden = hay > 0;
 } );
+
+// Nomenclatura NAND: información general. Los códigos específicos se suman cuando estén confirmados.
+subdatos[ 'Nomenclatura NAND' ] = `<h2>Nomenclatura NAND</h2>
+	<p class="nota" style="margin-top:0">Información general. Los códigos exactos de cada chip todavía no están cargados: se suman a medida que se confirman.</p>
+	<h2>Fabricantes</h2>
+	<p>Las NAND de iPhone las fabrican <b>Kioxia</b> (antes Toshiba), <b>SK Hynix</b>, <b>SanDisk</b> y <b>Samsung</b>. Según el modelo y la capacidad, Apple usó uno u otro.</p>
+	<h2>Interfaz</h2>
+	<p>Desde el <b>iPhone 6s</b> la NAND trabaja con protocolo <b>NVMe sobre PCIe</b>. Los modelos anteriores usaban otra interfaz.</p>
+	<h2>Marcas del chip</h2>
+	<p>El chip puede mostrar dos tipos de marca: el código del <b>fabricante</b> (por ejemplo, empieza con <code>H2</code> en Hynix o <code>TH</code> en Toshiba) y el código propio de <b>Apple</b>, que suele empezar con <code>339S</code>. La equivalencia entre uno y otro no es pública.</p>
+	<h2>Emparejamiento</h2>
+	<p>La NAND está <b>emparejada con el equipo</b>: no se puede cambiar por otra sin más. Al reemplazarla hay que programarla o usar un programador de NAND.</p>
+	<h2>Tené en cuenta</h2>
+	<p>Un chip de la misma capacidad no siempre es compatible con otro. Antes de cambiar una NAND, confirmá el código exacto y la compatibilidad con el modelo.</p>`;
 document.querySelectorAll( '#datos .cara' ).forEach( ( boton ) => boton.onclick = () => {
 	document.querySelectorAll( '#datos .cara' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', b === boton ) );
 	const info = $( 'datosInfo' );
