@@ -290,17 +290,13 @@ const menus = [
 	[ 'reportar', 'Reportar un error', 'Contanos qué falló o qué modelo necesitás.', 'M4 5h16v11H9l-5 4zM12 8v3M12 13.5v.5' ],
 ];
 
-// Notas de versión: la más nueva primero. Cada vez que se sube contenido nuevo o se actualiza algo, se suma acá una entrada: [ versión, fecha, título, [ novedades ] ].
-// Numeración: 0.MENOR.PARCHE. Sube el MENOR con un apartado nuevo o una función nueva; sube el PARCHE al cargar o corregir contenido. Sigue en 0.x mientras la plataforma esté en BETA.
+// Notas de versión: la más nueva primero. Solo se suma una entrada cuando se sube o se actualiza CONTENIDO TÉCNICO (Board ID, NAND, circuitos, etc.): [ versión, fecha, título, [ novedades ] ].
+// Los cambios de diseño (iconos, colores, textos de la interfaz) NO llevan versión, salvo que se pida en un caso puntual.
+// Numeración: 0.MENOR.PARCHE. Sube el MENOR con un apartado técnico nuevo; sube el PARCHE al cargar o corregir contenido técnico. Sigue en 0.x mientras la plataforma esté en BETA.
 // Los apartados nuevos que todavía están en prueba se marcan con la etiqueta BETA agregándolos a "beta".
 const beta = [ 'datos', 'novedades' ];
 const etiquetaBeta = '<span class="beta">BETA</span>';
 const versiones = [
-	[ '0.1.1', '15/12/2026', 'Ajustes en la Biblioteca técnica', [
-		'Los iconos del menú y de los recuadros del inicio van dentro de un recuadro claro, para que se vean mejor con el menú contraído.',
-		'Nuevo icono de libro abierto para la Biblioteca técnica.',
-		'Nuevo icono de Force DFU: teléfono con cable conectado, flecha y letras DFU (en el menú, sin letras).',
-	] ],
 	[ '0.1.0', '15/12/2026', 'Biblioteca técnica', [
 		'Nuevo apartado Biblioteca técnica, con tres submenús: Board ID, Compatibilidad de circuitos y Nomenclatura NAND.',
 		'Board ID: tabla de 36 modelos (del iPhone 6s al iPhone 16 Pro Max) con buscador por modelo o board ID.',
