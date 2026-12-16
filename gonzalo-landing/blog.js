@@ -69,22 +69,74 @@ function lista( entradas ) {
 
 }
 
+function ampliar( ids, n ) {
+
+	const ver = crear( 'dialog', { className: 'visorFoto', ariaLabel: 'Foto ampliada' } );
+	const img = crear( 'img' );
+	const cuenta = crear( 'span' );
+	const mostrar = ( paso ) => {
+
+		n = ( n + paso + ids.length ) % ids.length;
+		img.src = '/api/blog?foto=' + encodeURIComponent( ids[ n ] );
+		img.alt = 'Foto ' + ( n + 1 ) + ' de ' + ids.length;
+		cuenta.textContent = ( n + 1 ) + ' / ' + ids.length;
+
+	};
+
+	const boton = ( clase, texto, nombre, alTocar ) => crear( 'button', { type: 'button', className: clase, textContent: texto, ariaLabel: nombre, onclick: alTocar } );
+	ver.append( img, boton( 'cerrar', '×', 'Cerrar', () => ver.close() ) );
+	if ( ids.length > 1 ) ver.append( boton( 'ant', '‹', 'Foto anterior', () => mostrar( - 1 ) ), boton( 'sig', '›', 'Foto siguiente', () => mostrar( 1 ) ), cuenta );
+
+	const cerrar = () => ver.close();
+	ver.onclick = ( ev ) => ev.target === ver && ver.close(); // tocar afuera de la foto
+	ver.onkeydown = ( ev ) => {
+
+		if ( ev.key === 'Escape' ) ver.close();
+		if ( ids.length < 2 ) return;
+		if ( ev.key === 'ArrowLeft' ) mostrar( - 1 );
+		if ( ev.key === 'ArrowRight' ) mostrar( 1 );
+
+	};
+
+	ver.onclose = () => {
+
+		removeEventListener( 'hashchange', cerrar );
+		ver.remove();
+
+	};
+
+	addEventListener( 'hashchange', cerrar ); // el botón atrás también la cierra
+	mostrar( 0 );
+	document.body.append( ver );
+	ver.showModal();
+
+}
+
 function entrada( e ) {
 
 	const caja = crear( 'article', { className: 'guia blogEntrada' } );
 	caja.append( crear( 'h2', { textContent: e.titulo } ), crear( 'small', { className: 'sub', textContent: [ e.modelo, dia( e.fecha ) ].filter( Boolean ).join( ' · ' ) } ) );
 	if ( e.falla ) caja.append( crear( 'p', { className: 'nota', textContent: e.falla } ) );
+	const todas = e.pasos.flatMap( ( p ) => p.fotos ); // para pasar de una a otra en grande
 	e.pasos.forEach( ( p, i ) => {
 
 		const paso = crear( 'section', { className: 'ficha' } );
 		paso.append( crear( 'h3', { textContent: 'Paso ' + ( i + 1 ) } ) );
 		if ( p.texto ) paso.append( crear( 'p', { textContent: p.texto } ) );
-		for ( const id of p.fotos ) {
+		if ( p.fotos.length ) {
 
-			// al tocar la foto se abre en grande
-			const a = crear( 'a', { href: '/api/blog?foto=' + id, target: '_blank', rel: 'noopener' } );
-			a.append( foto( id, 'Foto del paso ' + ( i + 1 ) ) );
-			paso.append( a );
+			// miniaturas: al tocar una se ve en grande en la misma página
+			const tira = crear( 'div', { className: 'blogFotos' } );
+			for ( const id of p.fotos ) {
+
+				const b = crear( 'button', { type: 'button', ariaLabel: 'Ver foto en grande' } );
+				b.append( foto( id, 'Foto del paso ' + ( i + 1 ) ) );
+				b.onclick = () => ampliar( todas, todas.indexOf( id ) );
+				tira.append( b );
+
+			}
+
+			paso.append( tira );
 
 		}
 

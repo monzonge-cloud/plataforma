@@ -227,7 +227,18 @@ body.chico aside .corte{margin-inline:0}
 .blogEntrada h2{margin-top:0}
 .blogEntrada .ficha p{font-size:16px;white-space:pre-wrap}
 .blogEntrada .nota{margin-top:14px;white-space:pre-wrap}
-.blogEntrada .ficha img{display:block;max-width:100%;margin-top:10px;border-radius:12px}
+.blogFotos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.blogFotos button{width:132px;height:99px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);cursor:zoom-in}
+.blogFotos button:hover,.blogFotos button:focus-visible{border-color:var(--blue)}
+.blogFotos img{display:block;width:100%;height:100%;object-fit:cover}
+.visorFoto{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:56px 12px;border:0;background:rgba(0,0,0,.92);color:#fff}
+.visorFoto[open]{display:flex;align-items:center;justify-content:center}
+.visorFoto img{max-width:100%;max-height:100%;border-radius:8px}
+.visorFoto button{position:absolute;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.visorFoto .cerrar{top:8px;right:8px}
+.visorFoto .ant{left:8px;bottom:8px}
+.visorFoto .sig{right:8px;bottom:8px}
+.visorFoto span{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:14px;pointer-events:none}
 </style>
 <link rel="stylesheet" href="movimiento.css">
 </head>
