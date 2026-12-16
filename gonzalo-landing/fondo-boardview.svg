@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" preserveAspectRatio="xMaxYMin slice">
+<g opacity=".2" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round">
+<path d="M240 14H176L160 30H118M240 30H198L172 56H150M240 46H206L180 72H122L104 90H76M240 62H214L188 88H160M240 78H222L190 110H128L112 126H92M240 96H216L196 116V150L180 166H138M240 114H228L212 130V178L196 194H170M240 132H226V196L206 216H188M168 30L150 12H128M154 72L138 56H108M160 110L178 128"/>
+<g fill="#fff" stroke="none"><circle cx="118" cy="30" r="4.5"/><circle cx="76" cy="90" r="4.5"/><circle cx="92" cy="126" r="4.5"/><circle cx="170" cy="194" r="4.5"/><circle cx="108" cy="56" r="4.5"/><circle cx="178" cy="128" r="4.5"/></g>
+<g><circle cx="146" cy="56" r="4"/><circle cx="156" cy="88" r="4"/><circle cx="134" cy="166" r="4"/><circle cx="184" cy="216" r="4"/><circle cx="124" cy="12" r="4"/></g>
+</g>
+</svg>
