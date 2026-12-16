@@ -1,0 +1,4 @@
+﻿Visor de boardviews basado en BoardRipper, licencia AGPL-3.0 (ver LICENSE.txt).
+Codigo original: https://github.com/AlexeyInwerp/BoardRipper (commit 87b58759d2923a5fe7187f8e990343b540f26177).
+Cambios: cambios.patch (colores de pines; se quitaron los formatos XZZ, FZ y CAE).
+Compilado con: vite build --mode offline, y luego node scripts/pack-offline.mjs

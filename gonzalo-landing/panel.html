@@ -262,6 +262,12 @@ body.portada main{padding-bottom:40px}
         <div class="card guia reporte" id="reporte" hidden></div>
         <div class="card guia" id="novedades" hidden></div>
         <div id="proveedores" hidden></div>
+        <div class="card guia" id="visorBv" hidden>
+          <p>Abr&iacute; un archivo desde tu equipo. No se sube a ning&uacute;n lado.</p>
+          <p class="nota">Lee BRD, BDV, BVR, CAD, TVW, KiCad y otros. No abre archivos cifrados (.pcb de XZZ, .fz, .cae).</p>
+          <p><a style="display:inline-block;margin-top:6px;padding:11px 20px;border-radius:10px;background:linear-gradient(90deg,#0a78ff,#12b886);color:#fff;font-weight:700;text-decoration:none" href="visor/" target="_blank" rel="noopener">Abrir el visor</a></p>
+          <p class="nota">Basado en BoardRipper (AGPL-3.0). <a href="visor/FUENTE.txt" target="_blank" rel="noopener">C&oacute;digo fuente</a></p>
+        </div>
         <div id="datos" hidden>
           <div class="caras">
             <button class="cara" data-sub="Board ID" aria-pressed="false">Board ID</button>
@@ -326,6 +332,10 @@ const menus = [
 const beta = [ 'datos' ];
 const etiquetaBeta = '<span class="beta">BETA</span>';
 const versiones = [
+	[ '0.2.0', '15/12/2026', 'BoardView', [
+		'Nuevo visor de boardviews dentro del apartado BoardView: cada uno abre sus propios archivos, sin subirlos.',
+		'Los pines se ven en amarillo (conexiones), gris (tierras) y azul (sin conexi\u00f3n).',
+	] ],
 	[ '0.1.0', '15/12/2026', 'Biblioteca técnica', [
 		'Nuevo apartado Biblioteca técnica, con tres submenús: Board ID, Compatibilidad de circuitos y Nomenclatura NAND.',
 		'Board ID: tabla de 36 modelos (del iPhone 6s al iPhone 16 Pro Max) con buscador por modelo o board ID.',
@@ -533,10 +543,11 @@ function mostrar() {
 	const esGratis = accesos.some( ( a ) => a[ 0 ] === actual[ 0 ] ) && ! pro.includes( actual[ 0 ] ) && actual[ 0 ] !== 'datos';
 	$( 'datos' ).hidden = actual[ 0 ] !== 'datos';
 	if ( actual[ 0 ] !== 'datos' ) { $( 'datosInfo' ).hidden = true; document.querySelectorAll( '#datos .cara' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', false ) ); }
-	$( 'oVacio' ).hidden = conGuia || actual[ 0 ] === 'datos' || actual[ 0 ] === 'panic' || actual[ 0 ] === 'planes' || actual[ 0 ] === 'reportar' || actual[ 0 ] === 'novedades' || actual[ 0 ] === 'proveedores' || esGratis;
+	$( 'oVacio' ).hidden = conGuia || actual[ 0 ] === 'datos' || actual[ 0 ] === 'panic' || actual[ 0 ] === 'planes' || actual[ 0 ] === 'reportar' || actual[ 0 ] === 'novedades' || actual[ 0 ] === 'proveedores' || actual[ 0 ] === 'boardview' || esGratis;
 	$( 'reporte' ).hidden = actual[ 0 ] !== 'reportar';
 	$( 'novedades' ).hidden = actual[ 0 ] !== 'novedades';
 	$( 'plan' ).hidden = actual[ 0 ] !== 'planes';
+	$( 'visorBv' ).hidden = actual[ 0 ] !== 'boardview';
 	prepararConsulta( esGratis ? actual : null );
 	if ( porApertura.includes( actual[ 0 ] ) ) registrar( actual[ 0 ] );
 }
