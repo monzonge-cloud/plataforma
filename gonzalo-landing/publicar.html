@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Publicar en el blog · Gonzalo Monzon</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px 60px;background:#05080d;color:#eef3f8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto}
+[hidden]{display:none!important}
+input,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid #1b2a3a;background:#060b11;color:#eef3f8;font:inherit}
+textarea{resize:vertical}
+label{display:block;margin-top:14px;color:#8da0b3;font-size:14px}
+button{padding:10px 18px;border:0;border-radius:10px;background:linear-gradient(90deg,#0a78ff,#12b886);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+button.sec{background:#0b121b;border:1px solid #1b2a3a;color:#eef3f8;font-weight:500}
+.caja{margin-top:14px;padding:16px;border:1px solid #1b2a3a;border-radius:14px;background:#0b121b}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fotos{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.fotos figure{margin:0;width:120px}
+.fotos img{display:block;width:120px;height:90px;object-fit:cover;border-radius:8px}
+.fotos button{width:100%;margin-top:4px;padding:4px;font-size:13px}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+small{color:#8da0b3}
+.volver{display:inline-block;margin-right:8px;padding:9px 14px;border:1px solid #1b2a3a;border-radius:10px;color:#eef3f8;text-decoration:none}
+.volver:hover{border-color:#0a78ff}
+</style>
+</head>
+<body>
+<main>
+<a class="volver" href="panel.html#blog">Ver el blog</a><a class="volver" href="reportes.html">Reportes</a>
+<h1>Publicar en el Blog del técnico</h1>
+<form id="entrar"><input id="clave" type="password" placeholder="Tu clave privada" autocomplete="current-password" required><div class="acciones"><button>Entrar</button></div></form>
+
+<div id="editor" hidden>
+<h2 id="modo">Nueva entrada</h2>
+<label>Título<input id="titulo" maxlength="120" placeholder="Ej.: iPhone 13 Pro Max no enciende"></label>
+<label>Modelo<input id="modelo" maxlength="60" placeholder="Ej.: iPhone 13 Pro Max"></label>
+<label>Falla con la que llegó<textarea id="falla" rows="2" maxlength="300"></textarea></label>
+<h2>Paso a paso</h2>
+<small>Antes de subir fotos, fijate que no se vean IMEI, número de serie ni datos del cliente.</small>
+<div id="pasos"></div>
+<div class="acciones">
+<button type="button" class="sec" id="otroPaso">+ Agregar paso</button>
+</div>
+<div class="acciones">
+<button type="button" id="publicar">Publicar</button>
+<button type="button" class="sec" id="cancelar" hidden>Cancelar edición</button>
+</div>
+</div>
+<p id="aviso" role="status"></p>
+
+<div id="publicadas" hidden>
+<h2>Publicadas</h2>
+<div id="lista"></div>
+</div>
+</main>
+<script>
+const $ = ( id ) => document.getElementById( id );
+const crear = ( etiqueta, props = {} ) => Object.assign( document.createElement( etiqueta ), props );
+let clave = '';
+let pasos = [];
+let editando = '';
+let ocupado = 0; // fotos subiéndose
+
+const errores = { 401: 'La clave no es correcta.', 403: 'Pedido rechazado.', 429: 'Demasiados intentos. Probá en una hora.', 503: 'Falta cargar REPORTES_CLAVE en Vercel.' };
+
+async function enviar( method, cuerpo ) {
+	const r = await fetch( '/api/blog', { method, headers: { 'x-clave': clave, 'Content-Type': 'application/json' }, body: JSON.stringify( cuerpo ) } );
+	if ( ! r.ok ) throw new Error( errores[ r.status ] ?? ( r.status === 400 ? 'Falta el título o algún paso.' : 'No se pudo conectar. Probá de nuevo.' ) );
+	return r.json();
+}
+
+// la foto se achica y se pasa a JPG para que ocupe poco
+async function achicar( archivo ) {
+	const img = new Image();
+	img.src = URL.createObjectURL( archivo );
+	try { await img.decode(); } catch { throw new Error( 'No se pudo leer la foto ' + archivo.name + '.' ); }
+	let lado = 1600, dato = '';
+	do {
+		const escala = Math.min( 1, lado / Math.max( img.naturalWidth, img.naturalHeight ) );
+		const lienzo = crear( 'canvas', { width: Math.round( img.naturalWidth * escala ), height: Math.round( img.naturalHeight * escala ) } );
+		const dibujo = lienzo.getContext( '2d' );
+		dibujo.fillStyle = '#fff';
+		dibujo.fillRect( 0, 0, lienzo.width, lienzo.height );
+		dibujo.drawImage( img, 0, 0, lienzo.width, lienzo.height );
+		dato = lienzo.toDataURL( 'image/jpeg', 0.75 );
+		lado *= 0.85;
+	} while ( dato.length > 400000 );
+	URL.revokeObjectURL( img.src );
+	return dato;
+}
+
+async function subir( paso, archivos ) {
+	ocupado++;
+	$( 'publicar' ).disabled = true;
+	try {
+		for ( const archivo of archivos.slice( 0, 6 - paso.fotos.length ) ) {
+			$( 'aviso' ).textContent = 'Subiendo ' + archivo.name + '…';
+			const { id } = await enviar( 'POST', { foto: await achicar( archivo ) } );
+			paso.fotos.push( id );
+			dibujar();
+		}
+		$( 'aviso' ).textContent = '';
+	} catch ( e ) { $( 'aviso' ).textContent = e.message; }
+	ocupado--;
+	$( 'publicar' ).disabled = ocupado > 0;
+}
+
+function dibujar() {
+	$( 'pasos' ).replaceChildren( ...pasos.map( ( paso, i ) => {
+		const caja = crear( 'div', { className: 'caja' } );
+		const cab = crear( 'div', { className: 'cab' } );
+		const botones = crear( 'div' );
+		const boton = ( texto, accion, apagado ) => botones.append( crear( 'button', { type: 'button', className: 'sec', textContent: texto, onclick: accion, disabled: apagado } ), ' ' );
+		boton( 'Subir', () => { pasos.splice( i - 1, 0, ...pasos.splice( i, 1 ) ); dibujar(); }, i === 0 );
+		boton( 'Bajar', () => { pasos.splice( i + 1, 0, ...pasos.splice( i, 1 ) ); dibujar(); }, i === pasos.length - 1 );
+		boton( 'Quitar', () => { if ( ! ( paso.texto || paso.fotos.length ) || confirm( '¿Quitar este paso?' ) ) { pasos.splice( i, 1 ); if ( ! pasos.length ) pasos.push( { texto: '', fotos: [] } ); dibujar(); } } );
+		cab.append( crear( 'b', { textContent: 'Paso ' + ( i + 1 ) } ), botones );
+		const area = crear( 'textarea', { rows: 4, maxLength: 3000, value: paso.texto, placeholder: 'Qué hiciste, qué mediste y qué encontraste', ariaLabel: 'Texto del paso ' + ( i + 1 ) } );
+		area.oninput = () => paso.texto = area.value;
+		const fotos = crear( 'div', { className: 'fotos' } );
+		for ( const id of paso.fotos ) {
+			const fig = crear( 'figure' );
+			fig.append( crear( 'img', { src: '/api/blog?foto=' + id, alt: 'Foto del paso ' + ( i + 1 ) } ), crear( 'button', { type: 'button', className: 'sec', textContent: 'Quitar foto', onclick: () => { paso.fotos.splice( paso.fotos.indexOf( id ), 1 ); dibujar(); } } ) );
+			fotos.append( fig );
+		}
+		const elegir = crear( 'input', { type: 'file', accept: 'image/*', multiple: true } );
+		elegir.onchange = () => subir( paso, [ ...elegir.files ] );
+		const etiqueta = crear( 'label', { textContent: 'Fotos (hasta 6)' } );
+		etiqueta.append( elegir );
+		caja.append( cab, area, fotos, etiqueta );
+		return caja;
+	} ) );
+}
+
+function limpiar( entrada ) {
+	editando = entrada?.id ?? '';
+	$( 'titulo' ).value = entrada?.titulo ?? '';
+	$( 'modelo' ).value = entrada?.modelo ?? '';
+	$( 'falla' ).value = entrada?.falla ?? '';
+	pasos = entrada ? entrada.pasos : [ { texto: '', fotos: [] } ];
+	$( 'modo' ).textContent = entrada ? 'Editando: ' + entrada.titulo : 'Nueva entrada';
+	$( 'publicar' ).textContent = entrada ? 'Guardar cambios' : 'Publicar';
+	$( 'cancelar' ).hidden = ! entrada;
+	dibujar();
+}
+
+async function listar() {
+	const r = await fetch( '/api/blog', { cache: 'no-store' } );
+	if ( ! r.ok ) throw new Error( 'No se pudo leer el blog.' );
+	const { entradas } = await r.json();
+	$( 'publicadas' ).hidden = ! entradas.length;
+	$( 'lista' ).replaceChildren( ...entradas.map( ( e ) => {
+		const caja = crear( 'div', { className: 'caja cab' } );
+		const botones = crear( 'div' );
+		botones.append(
+			crear( 'button', { type: 'button', className: 'sec', textContent: 'Editar', onclick: async () => {
+				const { entrada } = await ( await fetch( '/api/blog?id=' + e.id, { cache: 'no-store' } ) ).json();
+				limpiar( entrada );
+				scrollTo( 0, 0 );
+			} } ), ' ',
+			crear( 'button', { type: 'button', className: 'sec', textContent: 'Borrar', onclick: async () => {
+				if ( ! confirm( '¿Borrar "' + e.titulo + '" y sus fotos? No se puede recuperar.' ) ) return;
+				try {
+					await enviar( 'DELETE', { id: e.id } );
+					if ( editando === e.id ) limpiar();
+					await listar();
+				} catch ( error ) { $( 'aviso' ).textContent = error.message; }
+			} } ) );
+		caja.append( crear( 'span', { textContent: e.titulo } ), botones );
+		return caja;
+	} ) );
+}
+
+$( 'entrar' ).onsubmit = async ( ev ) => {
+	ev.preventDefault();
+	clave = $( 'clave' ).value;
+	try {
+		await enviar( 'DELETE', { id: '' } ); // no borra nada: solo comprueba la clave
+		$( 'entrar' ).hidden = true;
+		$( 'editor' ).hidden = false;
+		$( 'aviso' ).textContent = '';
+		limpiar();
+		await listar();
+	} catch ( e ) { $( 'aviso' ).textContent = e.message; }
+};
+
+$( 'otroPaso' ).onclick = () => { pasos.push( { texto: '', fotos: [] } ); dibujar(); };
+$( 'cancelar' ).onclick = () => limpiar();
+$( 'publicar' ).onclick = async () => {
+	$( 'publicar' ).disabled = true;
+	try {
+		await enviar( 'POST', { id: editando, titulo: $( 'titulo' ).value, modelo: $( 'modelo' ).value, falla: $( 'falla' ).value, pasos } );
+		limpiar();
+		await listar();
+		$( 'aviso' ).textContent = 'Listo, ya está publicado.';
+	} catch ( e ) { $( 'aviso' ).textContent = e.message; }
+	$( 'publicar' ).disabled = false;
+};
+
+// para no perder lo escrito por salir sin querer
+addEventListener( 'beforeunload', ( e ) => { if ( clave && ( $( 'titulo' ).value || pasos.some( ( p ) => p.texto ) ) ) e.preventDefault(); } );
+</script>
+</body>
+</html>

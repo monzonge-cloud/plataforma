@@ -206,6 +206,19 @@ body.portada main{padding-bottom:40px}
 .prov dt{color:var(--mut)}
 .prov dd{margin:0}
 .prov dd a{text-decoration:underline}
+.blogBuscar{margin-top:20px;max-width:420px}
+.blogGrilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
+.blogItem{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow-wrap:anywhere}
+.blogItem:hover{border-color:var(--blue)}
+.blogItem img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+.blogItem b{font:700 17px Montserrat,sans-serif}
+.blogItem small{color:var(--mut)}
+.blogVolver{margin:20px 0 0}
+.blogEntrada{overflow-wrap:anywhere}
+.blogEntrada h2{margin-top:0}
+.blogEntrada .ficha p{font-size:16px;white-space:pre-wrap}
+.blogEntrada .nota{margin-top:14px;white-space:pre-wrap}
+.blogEntrada .ficha img{display:block;max-width:100%;margin-top:10px;border-radius:12px}
 </style>
 <link rel="stylesheet" href="movimiento.css">
 </head>
@@ -262,6 +275,7 @@ body.portada main{padding-bottom:40px}
         <div class="card guia reporte" id="reporte" hidden></div>
         <div class="card guia" id="novedades" hidden></div>
         <div id="proveedores" hidden></div>
+        <div id="blog" hidden></div>
         <div id="datos" hidden>
           <div class="caras">
             <button class="cara" data-sub="Board ID" aria-pressed="false">Board ID</button>
@@ -306,6 +320,7 @@ const accesos = [
 	[ 'boardview', 'BoardView', 'Esquema y vista de placa.', 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', '#1d3a5f' ],
 	[ 'cronicas', 'Fallas en serie / crónicas', 'Fallas habituales de enfrentar organizadas por modelo.', 'M9 3h6v3H9zM7 5H5v16h14V5h-2M8 11h8M8 15h6', '#b4286e' ],
 	[ 'datos', 'Biblioteca técnica', 'Board ID, compatibilidad de circuitos y nomenclatura NAND.', 'M12 6C10 4.5 7 4 3 4v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14', '#0a7c8c' ],
+	[ 'blog', 'Blog del técnico', 'Reparaciones reales, paso a paso y con fotos.', 'M5 3h11v18H5zM8 7h5M8 11h3M12 17l1-3 6-6 2 2-6 6z', '#9a5412' ],
 ];
 // Las herramientas PRO van siempre al final, en los recuadros y en el menú
 accesos.sort( ( a, b ) => pro.includes( a[ 0 ] ) - pro.includes( b[ 0 ] ) );
@@ -326,6 +341,9 @@ const menus = [
 const beta = [ 'datos' ];
 const etiquetaBeta = '<span class="beta">BETA</span>';
 const versiones = [
+	[ '0.2.0', '16/12/2026', 'Blog del técnico', [
+		'Nuevo apartado Blog del técnico: reparaciones paso a paso, con fotos y buscador por modelo o falla.',
+	] ],
 	[ '0.1.0', '15/12/2026', 'Biblioteca técnica', [
 		'Nuevo apartado Biblioteca técnica, con tres submenús: Board ID, Compatibilidad de circuitos y Nomenclatura NAND.',
 		'Board ID: tabla de 36 modelos (del iPhone 6s al iPhone 16 Pro Max) con buscador por modelo o board ID.',
@@ -495,7 +513,7 @@ let sumar = () => {};
 let registrar = () => {};
 let registrarBusqueda = () => {};
 // apartados que no tienen consultas: se cuenta cada vez que se abren
-const porApertura = [ 'boardview', 'proveedores' ];
+const porApertura = [ 'boardview', 'proveedores', 'blog' ];
 
 // El contador suma con "Ver información" (herramientas gratis) y con las consultas dentro de las PRO
 document.addEventListener( 'click', ( e ) => {
@@ -514,7 +532,7 @@ function pintarCuentas() {
 
 function mostrar() {
 	pintarCuentas();
-	const id = location.hash.slice( 1 ) || 'inicio';
+	const [ id, entrada ] = ( location.hash.slice( 1 ) || 'inicio' ).split( '/' ); // #blog/id abre una entrada
 	const actual = [ ...menus, ...accesos, vistaProveedores ].find( ( m ) => m[ 0 ] === id ) || menus[ 0 ];
 	$( 'proveedores' ).hidden = actual[ 0 ] !== 'proveedores';
 	$( 'provBtn' ).classList.toggle( 'on', actual[ 0 ] === 'proveedores' );
@@ -530,14 +548,16 @@ function mostrar() {
 	const conGuia = actual[ 0 ] === 'asistente';
 	$( 'guia' ).hidden = ! conGuia;
 	$( 'panic' ).hidden = actual[ 0 ] !== 'panic';
-	const esGratis = accesos.some( ( a ) => a[ 0 ] === actual[ 0 ] ) && ! pro.includes( actual[ 0 ] ) && actual[ 0 ] !== 'datos';
+	const esGratis = accesos.some( ( a ) => a[ 0 ] === actual[ 0 ] ) && ! pro.includes( actual[ 0 ] ) && ! [ 'datos', 'blog' ].includes( actual[ 0 ] );
 	$( 'datos' ).hidden = actual[ 0 ] !== 'datos';
 	if ( actual[ 0 ] !== 'datos' ) { $( 'datosInfo' ).hidden = true; document.querySelectorAll( '#datos .cara' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', false ) ); }
-	$( 'oVacio' ).hidden = conGuia || actual[ 0 ] === 'datos' || actual[ 0 ] === 'panic' || actual[ 0 ] === 'planes' || actual[ 0 ] === 'reportar' || actual[ 0 ] === 'novedades' || actual[ 0 ] === 'proveedores' || esGratis;
+	$( 'oVacio' ).hidden = conGuia || actual[ 0 ] === 'datos' || actual[ 0 ] === 'panic' || actual[ 0 ] === 'planes' || actual[ 0 ] === 'reportar' || actual[ 0 ] === 'novedades' || actual[ 0 ] === 'proveedores' || actual[ 0 ] === 'blog' || esGratis;
 	$( 'reporte' ).hidden = actual[ 0 ] !== 'reportar';
 	$( 'novedades' ).hidden = actual[ 0 ] !== 'novedades';
 	$( 'plan' ).hidden = actual[ 0 ] !== 'planes';
 	prepararConsulta( esGratis ? actual : null );
+	$( 'blog' ).hidden = actual[ 0 ] !== 'blog';
+	if ( actual[ 0 ] === 'blog' ) import( './blog.js' ).then( ( m ) => m.verBlog( $( 'blog' ), entrada ) );
 	if ( porApertura.includes( actual[ 0 ] ) ) registrar( actual[ 0 ] );
 }
 

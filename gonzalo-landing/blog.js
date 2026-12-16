@@ -1,0 +1,96 @@
+// Blog del técnico: lista con buscador (#blog) y cada entrada paso a paso (#blog/id). Se publica desde publicar.html.
+
+const crear = ( etiqueta, props = {} ) => Object.assign( document.createElement( etiqueta ), props );
+const sinAcentos = ( t ) => t.normalize( 'NFD' ).replace( /[̀-ͯ]/g, '' ).toLowerCase();
+const dia = ( f ) => new Date( f ).toLocaleDateString( 'es-AR' );
+const foto = ( id, alt ) => crear( 'img', { src: '/api/blog?foto=' + encodeURIComponent( id ), alt, loading: 'lazy' } );
+
+async function pedir( consulta ) {
+
+	const r = await fetch( '/api/blog' + consulta, { cache: 'no-store' } );
+	if ( ! r.ok ) throw new Error( r.status );
+	return r.json();
+
+}
+
+let turno = 0; // si se cambia de vista antes de que llegue la respuesta, se descarta
+
+export async function verBlog( raiz, id ) {
+
+	const este = ++turno;
+	raiz.replaceChildren( crear( 'p', { className: 'sub', textContent: 'Cargando…' } ) );
+	try {
+
+		const datos = await pedir( id ? '?id=' + encodeURIComponent( id ) : '' );
+		if ( este !== turno ) return;
+		raiz.replaceChildren( ...( id ? entrada( datos.entrada ) : lista( datos.entradas ) ) );
+
+	} catch {
+
+		if ( este !== turno ) return;
+		raiz.replaceChildren( crear( 'div', { className: 'vacio', textContent: id ? 'No se encontró esta entrada.' : 'No se pudo cargar el blog.' } ) );
+		if ( id ) raiz.prepend( volver() );
+
+	}
+
+}
+
+const volver = () => crear( 'a', { className: 'pie-reporte blogVolver', href: '#blog', textContent: '← Todas las entradas' } );
+
+function lista( entradas ) {
+
+	if ( ! entradas.length ) return [ crear( 'div', { className: 'vacio', textContent: 'Todavía no hay entradas publicadas.' } ) ];
+
+	const tarjetas = entradas.map( ( e ) => {
+
+		const a = crear( 'a', { className: 'blogItem', href: '#blog/' + e.id } );
+		if ( e.portada ) a.append( foto( e.portada, '' ) );
+		a.append( crear( 'b', { textContent: e.titulo } ), crear( 'small', { textContent: [ e.modelo, dia( e.fecha ) ].filter( Boolean ).join( ' · ' ) } ) );
+		if ( e.falla ) a.append( crear( 'span', { textContent: e.falla } ) );
+		return a;
+
+	} );
+
+	const buscar = crear( 'input', { type: 'search', placeholder: 'Ej.: 13 Pro o no enciende', autocomplete: 'off' } );
+	const campo = crear( 'label', { className: 'campo blogBuscar', textContent: 'Buscar por modelo o falla' } );
+	campo.append( buscar );
+	const grilla = crear( 'div', { className: 'blogGrilla' } );
+	grilla.append( ...tarjetas );
+	const nada = crear( 'p', { className: 'sub', textContent: 'No hay entradas que coincidan.', hidden: true } );
+	buscar.oninput = () => {
+
+		const q = sinAcentos( buscar.value.trim() );
+		tarjetas.forEach( ( t, i ) => t.hidden = ! sinAcentos( [ entradas[ i ].titulo, entradas[ i ].modelo, entradas[ i ].falla ].join( ' ' ) ).includes( q ) );
+		nada.hidden = tarjetas.some( ( t ) => ! t.hidden );
+
+	};
+
+	return [ campo, grilla, nada ];
+
+}
+
+function entrada( e ) {
+
+	const caja = crear( 'article', { className: 'guia blogEntrada' } );
+	caja.append( crear( 'h2', { textContent: e.titulo } ), crear( 'small', { className: 'sub', textContent: [ e.modelo, dia( e.fecha ) ].filter( Boolean ).join( ' · ' ) } ) );
+	if ( e.falla ) caja.append( crear( 'p', { className: 'nota', textContent: e.falla } ) );
+	e.pasos.forEach( ( p, i ) => {
+
+		const paso = crear( 'section', { className: 'ficha' } );
+		paso.append( crear( 'h3', { textContent: 'Paso ' + ( i + 1 ) } ) );
+		if ( p.texto ) paso.append( crear( 'p', { textContent: p.texto } ) );
+		for ( const id of p.fotos ) {
+
+			// al tocar la foto se abre en grande
+			const a = crear( 'a', { href: '/api/blog?foto=' + id, target: '_blank', rel: 'noopener' } );
+			a.append( foto( id, 'Foto del paso ' + ( i + 1 ) ) );
+			paso.append( a );
+
+		}
+
+		caja.append( paso );
+
+	} );
+	return [ volver(), caja ];
+
+}

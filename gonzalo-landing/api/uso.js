@@ -3,7 +3,7 @@
 const { createHash, timingSafeEqual } = require( 'crypto' );
 
 // para sumar una herramienta nueva: agregarla acá y en la lista de nombres de reportes.html
-const HERRAMIENTAS = [ 'poweron', 'dfu', 'swap', 'cronicas', 'boardid', 'nand', 'panic', 'asistente', 'boardview', 'proveedores' ];
+const HERRAMIENTAS = [ 'poweron', 'dfu', 'swap', 'cronicas', 'boardid', 'nand', 'panic', 'asistente', 'boardview', 'proveedores', 'blog' ];
 const TOTALES = 'uso:total';
 const POR_HORA = 300; // usos por conexión y por hora
 
