@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" preserveAspectRatio="xMaxYMin slice">
-<g transform="translate(92 4) scale(.56)" opacity=".24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-<rect x="122" y="14" width="92" height="34" rx="9"/>
-<path d="M168 48V66M162 60l6 7 6-7"/>
-<path d="M168 70l36 26-36 26-36-26z"/>
-<path d="M132 96H104V140M98 134l6 7 6-7M204 96h20v66M218 156l6 7 6-7"/>
-<rect x="70" y="144" width="70" height="30" rx="9"/>
-<rect x="178" y="166" width="70" height="30" rx="9"/>
-<path d="M138 31l8 8 14-15M156 96l8 8 16-17M92 159l8 7 14-13"/>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="8.3" fill="#fff">
+<g fill-opacity=".14"><rect x="122" y="6" width="110" height="16" rx="8"/><rect x="112" y="52" width="120" height="25" rx="9"/></g>
+<g fill-opacity=".28"><rect x="72" y="24" width="138" height="25" rx="9"/><rect x="72" y="80" width="138" height="15" rx="7.5"/></g>
+<g fill-opacity=".75">
+<text x="131" y="17">Hay corto en VDD_MAIN</text>
+<text x="80" y="34">Inyectá 4 V y subí el amperaje</text>
+<text x="80" y="44">progresivamente</text>
+<text x="120" y="62">¡Listo! Encontré un</text>
+<text x="120" y="72">capacitor que calienta</text>
+<text x="80" y="90.5">Retiralo y volvé a medir el corto</text>
+</g>
 </g>
 </svg>
