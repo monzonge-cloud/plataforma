@@ -206,6 +206,9 @@ body.portada main{padding-bottom:40px}
 .prov dt{color:var(--mut)}
 .prov dd{margin:0}
 .prov dd a{text-decoration:underline}
+.corte{width:100%;border:0;border-top:1px solid var(--line);margin:8px 0 12px}
+.accesos .corte{grid-column:1/-1;margin:4px 0}
+body.chico aside .corte{margin-inline:0}
 .blogBuscar{margin-top:20px;max-width:420px}
 .blogGrilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
 .blogItem{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow-wrap:anywhere}
@@ -357,8 +360,10 @@ const versiones = [
 const corona = '<svg class="i corona" viewBox="0 0 24 24" role="img" aria-label="Plan PRO"><path d="M3 8l4 3 5-7 5 7 4-3-2 11H5z"/></svg>';
 
 const enlace = ( [ id, nombre, , d, color, tinta ] ) => `<a class="item${ color ? ' color' : '' }${ id === 'planes' || id === 'reportar' ? ' aparte' : '' }" href="#${ id }" title="${ nombre }"${ color ? ` style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }"` : '' }>${ iconoCaja( d ) }<span>${ nombre }</span>${ beta.includes( id ) ? etiquetaBeta : '' }${ pro.includes( id ) ? corona : '' }</a>`;
-$( 'lateral' ).innerHTML = $( 'hojaMenu' ).innerHTML = menus.map( enlace ).join( '' );
-$( 'accesos' ).innerHTML = accesos.map( ( [ id, nombre, texto, d, color, tinta ] ) => `<a class="acceso" href="#${ id }" style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }">${ iconoCaja( d, id === 'dfu' ? dfuGrande : '' ) }<b>${ nombre }${ beta.includes( id ) ? etiquetaBeta : '' }</b><small>${ texto }</small><em>Ingresar${ pro.includes( id ) ? ' <mark>PRO</mark>' : '' }</em></a>` ).join( '' );
+// rayita que separa las herramientas gratis, el Blog y las PRO
+const corte = ( id ) => id === 'blog' || id === accesos.find( ( a ) => pro.includes( a[ 0 ] ) )[ 0 ] ? '<hr class="corte">' : '';
+$( 'lateral' ).innerHTML = $( 'hojaMenu' ).innerHTML = menus.map( ( m ) => corte( m[ 0 ] ) + enlace( m ) ).join( '' );
+$( 'accesos' ).innerHTML = accesos.map( ( [ id, nombre, texto, d, color, tinta ] ) => `${ corte( id ) }<a class="acceso" href="#${ id }" style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }">${ iconoCaja( d, id === 'dfu' ? dfuGrande : '' ) }<b>${ nombre }${ beta.includes( id ) ? etiquetaBeta : '' }</b><small>${ texto }</small><em>Ingresar${ pro.includes( id ) ? ' <mark>PRO</mark>' : '' }</em></a>` ).join( '' );
 $( 'abajo' ).innerHTML = `<a href="#inicio">${ icono( menus[ 0 ][ 3 ] ) }Inicio</a><button id="mas">${ icono( 'M4 6h16M4 12h16M4 18h16' ) }Herramientas</button>`;
 
 $( 'ver' ).innerHTML = `<span class="vn">v${ versiones[ 0 ][ 0 ] }</span>${ etiquetaBeta }`;
