@@ -223,6 +223,19 @@ body.chico aside .corte{margin-inline:0}
 .blogItem b{font:700 17px Montserrat,sans-serif}
 .blogItem small{color:var(--mut)}
 .blogVolver{margin:20px 0 0}
+.meGusta{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--tx);font:600 14px Montserrat,sans-serif;cursor:pointer}
+.meGusta .i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.meGusta b{min-width:24px;padding:1px 8px;border-radius:999px;background:var(--line);text-align:center;font-size:13px}
+.meGusta:hover,.meGusta:focus-visible{border-color:var(--blue)}
+.meGusta[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff}
+.meGusta[aria-pressed="true"] .i{fill:currentColor}
+.meGusta[aria-pressed="true"] b{background:#fff3;color:#fff}
+.mgMini{display:flex;align-items:center;gap:5px;margin-top:auto;padding-top:4px;font-style:normal;font-size:13px;color:var(--mut)}
+.mgMini .i{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mgMini i{font-style:normal;font-weight:700}
+.acceso{position:relative}
+.mgTotal{position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#fff;color:var(--c);font:700 13px Montserrat,sans-serif;text-shadow:none}
+.mgTotal .i{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .blogEntrada{overflow-wrap:anywhere}
 .blogEntrada h2{margin-top:0}
 .blogEntrada .ficha p{font-size:16px;white-space:pre-wrap}
@@ -381,6 +394,26 @@ const enlace = ( [ id, nombre, , d, color, tinta ] ) => `<a class="item${ color 
 const corte = ( id ) => id === 'blog' || id === accesos.find( ( a ) => pro.includes( a[ 0 ] ) )[ 0 ] ? '<hr class="corte">' : '';
 $( 'lateral' ).innerHTML = $( 'hojaMenu' ).innerHTML = menus.map( ( m ) => corte( m[ 0 ] ) + enlace( m ) ).join( '' );
 $( 'accesos' ).innerHTML = accesos.map( ( [ id, nombre, texto, d, color, tinta ] ) => `<a class="acceso" href="#${ id }" style="--c:${ color }${ tinta ? ';--t:' + tinta : '' }">${ iconoCaja( d, id === 'dfu' ? dfuGrande : '' ) }<b>${ nombre }${ beta.includes( id ) ? etiquetaBeta : '' }</b><small>${ texto }</small><em>Ingresar${ pro.includes( id ) ? ' <mark>PRO</mark>' : '' }</em></a>` ).join( '' );
+// total de Me gusta del Blog, arriba a la derecha de su botón
+const mgTotal = document.createElement( 'span' );
+mgTotal.className = 'mgTotal';
+mgTotal.hidden = true;
+document.querySelector( '.acceso[href="#blog"]' )?.append( mgTotal );
+const pintarMeGusta = ( total ) => {
+
+	import( './megusta.js' ).then( ( m ) => {
+
+		mgTotal.innerHTML = m.pulgar + '<span></span>';
+		mgTotal.lastChild.textContent = total;
+		mgTotal.title = total === 1 ? '1 Me gusta en el Blog' : total + ' Me gusta en el Blog';
+		mgTotal.hidden = false;
+
+	} );
+
+};
+const cargarMeGusta = () => import( './megusta.js' ).then( ( m ) => m.leerMeGusta() ).then( ( d ) => pintarMeGusta( d.total ) ).catch( () => {} );
+addEventListener( 'megusta', ( e ) => pintarMeGusta( e.detail.total ) );
+cargarMeGusta();
 $( 'abajo' ).innerHTML = `<a href="#inicio">${ icono( menus[ 0 ][ 3 ] ) }Inicio</a><button id="mas">${ icono( 'M4 6h16M4 12h16M4 18h16' ) }Herramientas</button>`;
 
 $( 'ver' ).innerHTML = `<span class="vn">v${ versiones[ 0 ][ 0 ] }</span>${ etiquetaBeta }`;
@@ -561,6 +594,7 @@ function mostrar() {
 	const esInicio = actual[ 0 ] === 'inicio';
 	document.body.classList.toggle( 'portada', esInicio ); // en el inicio no hay barra lateral
 	$( 'inicio' ).hidden = ! esInicio;
+	if ( esInicio ) cargarMeGusta(); // por si se dieron Me gusta desde otro lado
 	$( 'otra' ).hidden = esInicio;
 	$( 'oTitulo' ).textContent = actual[ 1 ];
 	if ( beta.includes( actual[ 0 ] ) ) $( 'oTitulo' ).insertAdjacentHTML( 'beforeend', etiquetaBeta );

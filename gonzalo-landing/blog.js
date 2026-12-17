@@ -1,5 +1,7 @@
 // Blog del técnico: lista con buscador (#blog) y cada entrada paso a paso (#blog/id). Se publica desde publicar.html.
 
+import { leerMeGusta, alternar, pulgar } from './megusta.js';
+
 const crear = ( etiqueta, props = {} ) => Object.assign( document.createElement( etiqueta ), props );
 const sinAcentos = ( t ) => t.normalize( 'NFD' ).replace( /[̀-ͯ]/g, '' ).toLowerCase();
 const dia = ( f ) => new Date( f ).toLocaleDateString( 'es-AR' );
@@ -21,9 +23,10 @@ export async function verBlog( raiz, id ) {
 	raiz.replaceChildren( crear( 'p', { className: 'sub', textContent: 'Cargando…' } ) );
 	try {
 
-		const datos = await pedir( id ? '?id=' + encodeURIComponent( id ) : '' );
+		// los Me gusta son un extra: si no cargan, el blog se ve igual
+		const [ datos, likes ] = await Promise.all( [ pedir( id ? '?id=' + encodeURIComponent( id ) : '' ), leerMeGusta().catch( () => null ) ] );
 		if ( este !== turno ) return;
-		raiz.replaceChildren( ...( id ? entrada( datos.entrada ) : lista( datos.entradas ) ) );
+		raiz.replaceChildren( ...( id ? entrada( datos.entrada, likes ) : lista( datos.entradas, likes ) ) );
 
 	} catch {
 
@@ -37,7 +40,9 @@ export async function verBlog( raiz, id ) {
 
 const volver = () => crear( 'a', { className: 'pie-reporte blogVolver', href: '#blog', textContent: '← Todas las entradas' } );
 
-function lista( entradas ) {
+const cantidad = ( n ) => n === 1 ? '1 Me gusta' : n + ' Me gusta';
+
+function lista( entradas, likes ) {
 
 	if ( ! entradas.length ) return [ crear( 'div', { className: 'vacio', textContent: 'Todavía no hay entradas publicadas.' } ) ];
 
@@ -47,6 +52,15 @@ function lista( entradas ) {
 		if ( e.portada ) a.append( foto( e.portada, '' ) );
 		a.append( crear( 'b', { textContent: e.titulo } ), crear( 'small', { textContent: [ e.modelo, dia( e.fecha ) ].filter( Boolean ).join( ' · ' ) } ) );
 		if ( e.falla ) a.append( crear( 'span', { textContent: e.falla } ) );
+		if ( likes ) {
+
+			const mini = crear( 'em', { className: 'mgMini', title: cantidad( likes.cuentas[ e.id ] ?? 0 ) } );
+			mini.innerHTML = pulgar + '<i></i>';
+			mini.lastChild.textContent = likes.cuentas[ e.id ] ?? 0;
+			a.append( mini );
+
+		}
+
 		return a;
 
 	} );
@@ -112,10 +126,54 @@ function ampliar( ids, n ) {
 
 }
 
-function entrada( e ) {
+// botón "Me gusta" de una reparación: muestra la cuenta y suma o saca el de esta persona
+function botonMeGusta( id, likes ) {
+
+	let cuenta = likes.cuentas[ id ] ?? 0;
+	let activo = likes.mios.includes( id );
+	let ocupado = false;
+	const b = crear( 'button', { type: 'button', className: 'meGusta' } );
+	const pintar = () => {
+
+		b.setAttribute( 'aria-pressed', activo );
+		b.innerHTML = pulgar + '<span>Me gusta</span><b></b>';
+		b.lastChild.textContent = cuenta;
+		b.title = activo ? 'Sacar mi Me gusta' : 'Me gusta esta reparación';
+		b.ariaLabel = ( activo ? 'Sacar mi Me gusta. ' : 'Dar Me gusta. ' ) + cantidad( cuenta );
+
+	};
+
+	b.onclick = async () => {
+
+		if ( ocupado ) return;
+		ocupado = true;
+		try {
+
+			const r = await alternar( id );
+			cuenta = r.cuentas[ id ] ?? cuenta;
+			activo = r.meGusta;
+
+		} catch {
+
+			b.title = 'No se pudo guardar, probá de nuevo';
+
+		}
+
+		ocupado = false;
+		pintar();
+
+	};
+
+	pintar();
+	return b;
+
+}
+
+function entrada( e, likes ) {
 
 	const caja = crear( 'article', { className: 'guia blogEntrada' } );
 	caja.append( crear( 'h2', { textContent: e.titulo } ), crear( 'small', { className: 'sub', textContent: [ e.modelo, dia( e.fecha ) ].filter( Boolean ).join( ' · ' ) } ) );
+	if ( likes ) caja.append( botonMeGusta( e.id, likes ) );
 	if ( e.falla ) caja.append( crear( 'p', { className: 'nota', textContent: e.falla } ) );
 	const todas = e.pasos.flatMap( ( p ) => p.fotos ); // para pasar de una a otra en grande
 	e.pasos.forEach( ( p, i ) => {

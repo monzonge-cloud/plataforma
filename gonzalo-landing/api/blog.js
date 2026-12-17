@@ -82,6 +82,8 @@ module.exports = async ( req, res ) => {
 
 				await redis( 'HDEL', ENTRADAS, entrada.id );
 				for ( const f of fotosDe( entrada ) ) await redis( 'DEL', `blog:foto:${ f }` );
+				await redis( 'HDEL', 'blog:megusta', entrada.id );
+				await redis( 'DEL', `blog:mg:${ entrada.id }` );
 
 			}
 
